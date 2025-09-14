@@ -10,17 +10,18 @@ class AuthRepository {
 
   Future<UserModel> login(String email, String password) async {
     final result = await api.login(email, password);
-    final token = result['token'];
-    final userJson = result['user'];
+    final token = result['access_token'];
 
     await storage.saveToken(token);
 
-    return UserModel.fromJson(userJson);
+    final user = await getUser();
+    return user;
   }
 
   Future<UserModel> getUser() async {
     final result = await api.getUser();
-    return UserModel.fromJson(result);
+    final userJson = result['data'];
+    return UserModel.fromJson(userJson);
   }
 
   Future<void> logout() async {
