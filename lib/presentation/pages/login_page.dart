@@ -4,6 +4,7 @@ import '../../data/repository/auth_repository.dart';
 import '../../core/services/network_client.dart';
 import '../../core/services/storage.service.dart';
 import '../../data/api/auth.dart';
+import '../../presentation/widgets/custom_input_field.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -78,66 +79,17 @@ class _LoginPageState extends State<LoginPage> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    "Email",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF111827),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  TextField(
+                  CustomInputField(
+                    labelText: "Email",
                     controller: _emailController,
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: Color(0xFFFFFFFF),
-                      hintText: "example@gmail.com",
-                      hintStyle: const TextStyle(
-                        color: Color(0xFF6B7280),
-                        fontSize: 14,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(20),
-                        borderSide: BorderSide.none,
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
-                    ),
-                    // style:,
+                    hintText: "example@gmail.com",
                   ),
 
-                  const SizedBox(height: 16),
-                  const Text(
-                    "Password",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF111827),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  TextField(
+                  SizedBox(height: 16),
+                  CustomInputField(
+                    labelText: 'Password',
                     controller: _passwordController,
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: Color(0xFFFFFFFF),
-                      hintText: "Enter your password",
-                      hintStyle: const TextStyle(
-                        color: Color(0xFF6B7280),
-                        fontSize: 14,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(20),
-                        borderSide: BorderSide.none,
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
-                    ),
+                    hintText: "Enter your password",
                     obscureText: true,
                   ),
                 ],
