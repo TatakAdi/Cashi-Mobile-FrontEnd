@@ -13,8 +13,10 @@ class RegisterPage extends StatefulWidget {
 }
 
 class _RegisterPageState extends State<RegisterPage> {
+  final _fullnameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
 
   late AuthRepository _authRepository;
   bool _loading = false;
@@ -28,17 +30,27 @@ class _RegisterPageState extends State<RegisterPage> {
     _authRepository = AuthRepository(api: api, storage: storage);
   }
 
-  Future<void> _login() async {
+  Future<void> _register() async {
+    if (_passwordController.text != _confirmPasswordController.text) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Password tidak sama, coba lagi")));
+      return;
+    }
+
     setState(() {
       _loading = true;
     });
     try {
-      final user = await _authRepository.login(
+      final user = await _authRepository.register(
+        _fullnameController.text,
         _emailController.text,
         _passwordController.text,
       );
       if (!mounted) return;
-      Navigator.pushReplacementNamed(context, "/home", arguments: user);
+      Navigator.pushReplacementNamed(context, "/login");
+
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(user)));
     } catch (er) {
       ScaffoldMessenger.of(
         context,
@@ -57,7 +69,7 @@ class _RegisterPageState extends State<RegisterPage> {
       body: Center(
         child: Container(
           width: 275.73,
-          height: 512.26,
+          height: 630.26,
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             color: const Color(0xFF80CBC4),
@@ -88,7 +100,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   ),
                   const SizedBox(height: 6),
                   TextField(
-                    controller: _emailController,
+                    controller: _fullnameController,
                     decoration: InputDecoration(
                       filled: true,
                       fillColor: Color(0xFFFFFFFF),
@@ -153,11 +165,42 @@ class _RegisterPageState extends State<RegisterPage> {
                   ),
                   const SizedBox(height: 6),
                   TextField(
-                    controller: _passwordController,
+                    controller: _confirmPasswordController,
                     decoration: InputDecoration(
                       filled: true,
                       fillColor: Color(0xFFFFFFFF),
                       hintText: "Enter your password",
+                      hintStyle: const TextStyle(
+                        color: Color(0xFF6B7280),
+                        fontSize: 14,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(20),
+                        borderSide: BorderSide.none,
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                    ),
+                    obscureText: true,
+                  ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    "Confirm Password",
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: Color(0xFF111827),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  TextField(
+                    controller: _passwordController,
+                    decoration: InputDecoration(
+                      filled: true,
+                      fillColor: Color(0xFFFFFFFF),
+                      hintText: "Re-Enter your password",
                       hintStyle: const TextStyle(
                         color: Color(0xFF6B7280),
                         fontSize: 14,
@@ -179,7 +222,7 @@ class _RegisterPageState extends State<RegisterPage> {
               _loading
                   ? const CircularProgressIndicator()
                   : ElevatedButton(
-                      onPressed: _login,
+                      onPressed: _register,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Color(0xFFB4EBE6),
                         minimumSize: const Size(200, 50),
@@ -197,11 +240,11 @@ class _RegisterPageState extends State<RegisterPage> {
               RichText(
                 text: TextSpan(
                   text: "Sudah punya akun? ",
-                  style: TextStyle(color: Colors.black, fontSize: 12),
+                  style: TextStyle(color: Colors.black, fontSize: 16),
                   children: [
                     TextSpan(
                       text: "Login",
-                      style: TextStyle(color: Colors.grey, fontSize: 12),
+                      style: TextStyle(color: Colors.grey, fontSize: 16),
                       recognizer: TapGestureRecognizer()
                         ..onTap = () {
                           Navigator.pushNamed(context, "/login");

@@ -18,6 +18,16 @@ class AuthRepository {
     return user;
   }
 
+  Future<String> register(
+    String fullname,
+    String email,
+    String password,
+  ) async {
+    final result = await api.register(fullname, email, password);
+
+    return result['message'] ?? "Registerasi berhasil";
+  }
+
   Future<UserModel> getUser() async {
     final result = await api.getUser();
     final userJson = result['data'];

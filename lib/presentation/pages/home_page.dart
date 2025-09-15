@@ -50,6 +50,7 @@ class _HomePageState extends State<HomePage> {
           _errorMessage = e.toString();
           _loading = false;
         });
+        Navigator.pushReplacementNamed(context, "/login");
       }
     }
   }
