@@ -4,6 +4,7 @@ import '../../data/repository/auth_repository.dart';
 import '../../core/services/network_client.dart';
 import '../../core/services/storage.service.dart';
 import '../../data/api/auth.dart';
+import '../../presentation/widgets/custom_input_field.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -90,130 +91,32 @@ class _RegisterPageState extends State<RegisterPage> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    "FullName",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF111827),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  TextField(
+                  CustomInputField(
+                    labelText: "Fullname",
                     controller: _fullnameController,
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: Color(0xFFFFFFFF),
-                      hintText: "Rio Ireng",
-                      hintStyle: const TextStyle(
-                        color: Color(0xFF6B7280),
-                        fontSize: 14,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(20),
-                        borderSide: BorderSide.none,
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
-                    ),
-                    // style:,
+                    hintText: "Rio Ireng",
                   ),
 
                   const SizedBox(height: 16),
 
-                  const Text(
-                    "Email",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF111827),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  TextField(
+                  CustomInputField(
+                    labelText: "Email",
                     controller: _emailController,
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: Color(0xFFFFFFFF),
-                      hintText: "example@gmail.com",
-                      hintStyle: const TextStyle(
-                        color: Color(0xFF6B7280),
-                        fontSize: 14,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(20),
-                        borderSide: BorderSide.none,
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
-                    ),
-                    // style:,
+                    hintText: 'example@gmail.com',
                   ),
 
                   const SizedBox(height: 16),
-                  const Text(
-                    "Password",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF111827),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  TextField(
-                    controller: _confirmPasswordController,
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: Color(0xFFFFFFFF),
-                      hintText: "Enter your password",
-                      hintStyle: const TextStyle(
-                        color: Color(0xFF6B7280),
-                        fontSize: 14,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(20),
-                        borderSide: BorderSide.none,
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
-                    ),
+                  CustomInputField(
+                    labelText: 'Password',
+                    controller: _passwordController,
+                    hintText: "Enter your password",
                     obscureText: true,
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    "Confirm Password",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF111827),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  TextField(
-                    controller: _passwordController,
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: Color(0xFFFFFFFF),
-                      hintText: "Re-Enter your password",
-                      hintStyle: const TextStyle(
-                        color: Color(0xFF6B7280),
-                        fontSize: 14,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(20),
-                        borderSide: BorderSide.none,
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
-                    ),
+                  CustomInputField(
+                    labelText: "Confirm Password",
+                    controller: _confirmPasswordController,
+                    hintText: "Re-enter your password",
                     obscureText: true,
                   ),
                 ],
