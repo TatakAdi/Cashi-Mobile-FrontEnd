@@ -1,9 +1,13 @@
 import 'package:cashi_finance_app/data/models/user_model.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../presentation/pages/login_page.dart';
 import '../presentation/pages/home_page.dart';
 import '../presentation/pages/register_page.dart';
+import '../presentation/pages/add_form.dart';
+import '../presentation/pages/budget_page.dart';
+import '../presentation/pages/profile_page.dart';
+import '../presentation/pages/transaction_page.dart';
+import '../layout.dart';
 
 class AppRoutes {
   static GoRouter router(String initialLocation) {
@@ -15,12 +19,36 @@ class AppRoutes {
           path: '/register',
           builder: (context, state) => const RegisterPage(),
         ),
-        GoRoute(
-          path: '/home',
-          builder: (context, state) {
-            final user = state.extra as UserModel?;
-            return HomePage(user: user);
+
+        ShellRoute(
+          builder: (context, state, child) {
+            return Layout(child: child);
           },
+          routes: [
+            GoRoute(
+              path: '/home',
+              builder: (context, state) {
+                final user = state.extra as UserModel?;
+                return HomePage(user: user);
+              },
+            ),
+            GoRoute(
+              path: '/add',
+              builder: (context, state) => const AddFormPage(),
+            ),
+            GoRoute(
+              path: '/budget',
+              builder: (context, state) => const BudgetPage(),
+            ),
+            GoRoute(
+              path: '/profile',
+              builder: (context, state) => const ProfilePage(),
+            ),
+            GoRoute(
+              path: '/transaction',
+              builder: (context, state) => const TransactionPage(),
+            ),
+          ],
         ),
       ],
     );
