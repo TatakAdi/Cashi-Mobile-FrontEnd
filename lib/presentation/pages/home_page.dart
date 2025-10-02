@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../data/repository/auth_repository.dart';
 import '../../data/models/user_model.dart';
 import '../../data/api/auth.dart';
@@ -6,7 +7,8 @@ import '../../core/services/network_client.dart';
 import '../../core/services/storage.service.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  final UserModel? user;
+  const HomePage({super.key, this.user});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -50,7 +52,6 @@ class _HomePageState extends State<HomePage> {
           _errorMessage = e.toString();
           _loading = false;
         });
-        Navigator.pushReplacementNamed(context, "/login");
       }
     }
   }
@@ -58,7 +59,7 @@ class _HomePageState extends State<HomePage> {
   Future<void> _logout() async {
     await _authRepository.logout();
     if (mounted) {
-      Navigator.pushReplacementNamed(context, "/login");
+      context.go('/login');
     }
   }
 

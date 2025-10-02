@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
+import 'package:go_router/go_router.dart';
 import '../../data/repository/auth_repository.dart';
 import '../../core/services/network_client.dart';
 import '../../core/services/storage.service.dart';
@@ -49,7 +50,7 @@ class _RegisterPageState extends State<RegisterPage> {
         _passwordController.text,
       );
       if (!mounted) return;
-      Navigator.pushReplacementNamed(context, "/login");
+      context.go('/login');
 
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(user)));
     } catch (er) {
@@ -150,7 +151,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       style: TextStyle(color: Colors.grey, fontSize: 16),
                       recognizer: TapGestureRecognizer()
                         ..onTap = () {
-                          Navigator.pushNamed(context, "/login");
+                          context.push('/login');
                         },
                     ),
                   ],
