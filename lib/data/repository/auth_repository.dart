@@ -29,12 +29,20 @@ class AuthRepository {
   }
 
   Future<UserModel> getUser() async {
+    final localUser = await storage.getUser();
+    if (localUser != null) return localUser;
+
     final result = await api.getUser();
     final userJson = result['data'];
-    return UserModel.fromJson(userJson);
+    final user = UserModel.fromJson(userJson);
+
+    await storage.saveUser(user);
+
+    return user;
   }
 
   Future<void> logout() async {
     await storage.deleteToken();
+    await storage.deleteUser();
   }
 }

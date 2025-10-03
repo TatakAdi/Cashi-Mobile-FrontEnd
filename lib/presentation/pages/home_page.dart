@@ -42,6 +42,14 @@ class _HomePageState extends State<HomePage> {
       });
     } else {
       try {
+        final localUser = await _authRepository.storage.getUser();
+        if (localUser != null) {
+          setState(() {
+            _user = localUser;
+            _loading = false;
+          });
+          return;
+        }
         final fetchedUser = await _authRepository.getUser();
         setState(() {
           _user = fetchedUser;
@@ -66,7 +74,10 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('HomePage')),
+      appBar: AppBar(
+        title: Text('Welcome back, ${_user?.name ?? "User"}'),
+        backgroundColor: Color(0xFF80CBC4),
+      ),
       body: Center(
         child: _loading
             ? const CircularProgressIndicator()
