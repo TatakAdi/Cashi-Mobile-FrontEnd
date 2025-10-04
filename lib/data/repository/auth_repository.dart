@@ -1,3 +1,5 @@
+import 'package:cashi_finance_app/core/services/network_client.dart';
+
 import '../api/auth.dart';
 import '../models/user_model.dart';
 import '../../core/services/storage.service.dart';
@@ -29,16 +31,22 @@ class AuthRepository {
   }
 
   Future<UserModel> getUser() async {
-    final localUser = await storage.getUser();
-    if (localUser != null) return localUser;
+    try {
+      final localUser = await storage.getUser();
+      if (localUser != null) return localUser;
 
-    final result = await api.getUser();
-    final userJson = result['data'];
-    final user = UserModel.fromJson(userJson);
+      final result = await api.getUser();
+      final userJson = result['data'];
+      final user = UserModel.fromJson(userJson);
 
-    await storage.saveUser(user);
+      await storage.saveUser(user);
 
-    return user;
+      return user;
+    } on UnauthorizedException {
+      rethrow;
+    } catch (e) {
+      throw Exception("Gagal ambil data user: $e");
+    }
   }
 
   Future<void> logout() async {

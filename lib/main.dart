@@ -10,7 +10,7 @@ void main() async {
   final storage = StorageService();
   final token = await storage.getToken();
 
-  String initialLocation = '/home';
+  String initialLocation = '/login';
 
   if (token != null) {
     final client = NetworkClient(storage);

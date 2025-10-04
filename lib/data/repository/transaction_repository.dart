@@ -1,0 +1,28 @@
+import 'package:cashi_finance_app/core/services/network_client.dart';
+import 'package:cashi_finance_app/core/services/storage.service.dart';
+import 'package:cashi_finance_app/data/api/transaction.dart';
+import 'package:cashi_finance_app/data/models/transaction_model.dart';
+
+class TransactionRepository {
+  final TransactionApi api;
+  final StorageService storage;
+
+  TransactionRepository({required this.api, required this.storage});
+
+  Future<List<TransactionModel>> getAllTransactions() async {
+    try {
+      final result = await api.getAllTransactions();
+      // final transactionsJson = result['data'] as List<dynamic>;
+
+      final transactions = result
+          .map((json) => TransactionModel.fromJson(json))
+          .toList();
+
+      return transactions;
+    } on UnauthorizedException {
+      rethrow;
+    } catch (e) {
+      throw Exception("Gagal ambil data transaksi: $e");
+    }
+  }
+}

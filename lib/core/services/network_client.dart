@@ -15,10 +15,13 @@ class NetworkClient {
       'Content-Type': 'application/json',
       if (token != null) 'Authorization': 'Bearer $token',
     };
-    return _client.get(
+    final response = await _client.get(
       Uri.parse('${AppConfig.apiBaseUrl}$path'),
       headers: headers,
     );
+
+    _handleUnauthorized(response);
+    return response;
   }
 
   Future<http.Response> post(String path, {Map<String, dynamic>? body}) async {
@@ -27,10 +30,31 @@ class NetworkClient {
       'Content-Type': 'application/json',
       if (token != null) 'Authorization': 'Bearer $token',
     };
-    return _client.post(
+    final response = await _client.post(
       Uri.parse('${AppConfig.apiBaseUrl}$path'),
       headers: headers,
       body: body != null ? jsonEncode(body) : null,
     );
+
+    _handleUnauthorized(response);
+    return response;
   }
+
+  void _handleUnauthorized(http.Response response) {
+    if (response.statusCode == 401) {
+      // Handle unauthorized access, e.g., by clearing the token
+      storage.deleteToken();
+      storage.deleteUser();
+      // Optionally, notify the app to redirect to the login screen
+      throw Exception("Unauthorized: Please log in again.");
+    }
+  }
+}
+
+class UnauthorizedException implements Exception {
+  final String message;
+  UnauthorizedException(this.message);
+
+  @override
+  String toString() => message;
 }

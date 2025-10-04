@@ -1,12 +1,21 @@
+import 'package:cashi_finance_app/core/services/network_client.dart';
 import 'package:flutter/material.dart';
 import '../../data/models/user_model.dart';
+import '../../data/models/transaction_model.dart';
 import '../../data/repository/auth_repository.dart';
+import '../../data/repository/transaction_repository.dart';
 
 class HomeViewmodel extends ChangeNotifier {
   final AuthRepository _authRepository;
+  final TransactionRepository _transactionRepository;
+
+  HomeViewmodel(this._authRepository, this._transactionRepository);
 
   UserModel? _user;
   UserModel? get user => _user;
+
+  List<TransactionModel> _transactions = [];
+  List<TransactionModel> get transactions => _transactions;
 
   bool _loading = true;
   bool get loading => _loading;
@@ -14,26 +23,29 @@ class HomeViewmodel extends ChangeNotifier {
   String? _errorMessage;
   String? get errorMessage => _errorMessage;
 
-  HomeViewmodel(this._authRepository);
+  bool _sessionExpired = false;
+  bool get sessionExpired => _sessionExpired;
 
-  Future<void> loadUser({UserModel? args}) async {
+  Future<void> loadUserAndTransactions({UserModel? args}) async {
     _loading = true;
     notifyListeners();
 
-    if (args != null) {
-      _user = args;
-      _loading = false;
-      notifyListeners();
-      return;
-    }
-
     try {
-      final localUser = await _authRepository.storage.getUser();
-      if (localUser != null) {
-        _user = localUser;
+      if (args != null) {
+        _user = args;
       } else {
-        _user = await _authRepository.getUser();
+        final localUser = await _authRepository.storage.getUser();
+        if (localUser != null) {
+          _user = localUser;
+        } else {
+          _user = await _authRepository.getUser();
+        }
       }
+
+      _transactions = await _transactionRepository.getAllTransactions();
+    } on UnauthorizedException {
+      _sessionExpired = true;
+      await _authRepository.logout();
     } catch (e) {
       _errorMessage = e.toString();
     } finally {
