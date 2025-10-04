@@ -56,17 +56,6 @@ class _HomeView extends StatelessWidget {
         appBar: AppBar(
           title: Text('Loading...'),
           backgroundColor: Color(0xFF80CBC4),
-          actions: [
-            IconButton(
-              onPressed: () async {
-                await vm.logout();
-                if (context.mounted) {
-                  context.go('/login');
-                }
-              },
-              icon: Icon(Icons.logout),
-            ),
-          ],
         ),
         body: Center(child: CircularProgressIndicator()),
       );
@@ -109,21 +98,58 @@ class _HomeView extends StatelessWidget {
           ),
         ],
       ),
-      body: vm.transactions.isEmpty
-          ? Center(child: Text("No transaction found"))
-          : ListView.builder(
-              itemCount: vm.transactions.length,
-              itemBuilder: (context, index) {
-                final tx = vm.transactions[index];
-                return TransactionCard(
-                  title: tx.title,
-                  amount: tx.amount,
-                  date: tx.transactionDate,
-                  type: tx.type,
-                  category: tx.category,
-                );
-              },
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Transaksi",
+              style: TextStyle(fontSize: 15.0, color: Color(0xFF6B7280)),
             ),
+            SizedBox(height: 8),
+            if (vm.transactions.isEmpty)
+              Center(child: Text("No transaction found"))
+            else
+              ListView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: vm.transactions.length > 2
+                    ? 2
+                    : vm.transactions.length,
+                itemBuilder: (context, index) {
+                  final tx = vm.transactions[index];
+                  return TransactionCard(
+                    title: tx.title,
+                    amount: tx.amount,
+                    date: tx.transactionDate,
+                    type: tx.type,
+                    category: tx.category,
+                    budget: tx.budget,
+                  );
+                },
+              ),
+            SizedBox(height: 12),
+            if (vm.transactions.isNotEmpty)
+              Center(
+                child: TextButton(
+                  onPressed: () => context.go('/transaction'),
+                  child: Text(
+                    "Tampilkan Lebih Banyak",
+                    style: TextStyle(color: Color(0xFF80CBC0)),
+                  ),
+                ),
+              ),
+            Divider(thickness: 2),
+            SizedBox(height: 5),
+            Text(
+              "Budget",
+              style: TextStyle(fontSize: 15.0, color: Color(0xFF6B7280)),
+            ),
+            SizedBox(height: 8),
+          ],
+        ),
+      ),
     );
   }
 }

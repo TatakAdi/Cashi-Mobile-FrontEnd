@@ -105,9 +105,7 @@ class TransactionCard extends StatelessWidget {
 
               // Budget info
               Text(
-                budget != null
-                    ? "Terkait dengan budget: $budget"
-                    : "Tidak terikat dengan budget apapun",
+                budget != null ? "$budget" : "Tidak terkait dengan budget",
                 style: TextStyle(
                   fontSize: 12,
                   color: budget != null ? Colors.black54 : Colors.red,
