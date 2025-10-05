@@ -2,14 +2,20 @@ import 'package:flutter/material.dart';
 import '../../data/models/user_model.dart';
 import '../../core/services/network_client.dart';
 import '../../data/repository/auth_repository.dart';
+import "../../data/models/budget_model.dart";
+import "../../data/repository/budget_repository.dart";
 
 class BudgetViewmodel extends ChangeNotifier {
   final AuthRepository _authRepository;
+  final BudgetRepository _budgetRepository;
 
-  BudgetViewmodel(this._authRepository);
+  BudgetViewmodel(this._authRepository, this._budgetRepository);
 
   UserModel? _user;
   UserModel? get user => _user;
+
+  List<BudgetModel> _budget = [];
+  List<BudgetModel> get budget => _budget;
 
   bool _loading = true;
   bool get loading => _loading;
@@ -35,6 +41,8 @@ class BudgetViewmodel extends ChangeNotifier {
           _user = await _authRepository.getUser();
         }
       }
+
+      _budget = await _budgetRepository.getAllBudget();
     } on UnauthorizedException {
       _sessionExpired = true;
       await _authRepository.logout();

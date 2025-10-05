@@ -5,7 +5,9 @@ import 'package:provider/provider.dart';
 import '../../core/services/storage.service.dart';
 import '../../core/services/network_client.dart';
 import '../../data/api/auth.dart';
+import '../../data/api/budget.dart';
 import '../../data/repository/auth_repository.dart';
+import '../../data/repository/budget_repository.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../presentation/widgets/budget_card.dart';
@@ -18,11 +20,17 @@ class BudgetPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final storage = StorageService();
     final client = NetworkClient(storage);
+
     final authApi = AuthApi(client);
     final authRepository = AuthRepository(api: authApi, storage: storage);
 
+    final budgetApi = BudgetApi(client);
+    final budgetRepository = BudgetRepository(api: budgetApi, storage: storage);
+
     return ChangeNotifierProvider(
-      create: (_) => BudgetViewmodel(authRepository)..loadUser(args: user),
+      create: (_) =>
+          BudgetViewmodel(authRepository, budgetRepository)
+            ..loadUser(args: user),
       child: _BudgetView(),
     );
   }
@@ -74,7 +82,7 @@ class _BudgetView extends StatelessWidget {
     }
     return Scaffold(
       appBar: AppBar(
-        title: Text('Transaksi'),
+        title: Text('Budget'),
         backgroundColor: Color(0xFF80CBC4),
         actions: [
           IconButton(
@@ -93,14 +101,25 @@ class _BudgetView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            BudgetCard(
-              budgetName: "Makanan",
-              amountLimit: 1000000,
-              curentAmount: 700000,
-              category: "Makanan",
-              month: "September",
-              year: 2025,
-            ),
+            if (vm.budget.isEmpty)
+              Center(child: Text("No budget found"))
+            else
+              ListView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: vm.budget.length,
+                itemBuilder: (context, index) {
+                  final tx = vm.budget[index];
+                  return BudgetCard(
+                    budgetName: tx.budgetName,
+                    amountLimit: tx.amountLimit,
+                    curentAmount: tx.currentAmount,
+                    category: tx.category,
+                    month: tx.month,
+                    year: tx.year,
+                  );
+                },
+              ),
           ],
         ),
       ),
