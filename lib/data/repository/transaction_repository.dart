@@ -25,4 +25,15 @@ class TransactionRepository {
       throw Exception("Gagal ambil data transaksi: $e");
     }
   }
+
+  Future<TransactionModel> getOneTransaction(int id) async {
+    try {
+      final result = await api.getOneTransaction(id);
+      return TransactionModel.fromJson(result);
+    } on UnauthorizedException {
+      rethrow;
+    } catch (e) {
+      throw Exception("Gagal ambil detail transaksi: $e");
+    }
+  }
 }

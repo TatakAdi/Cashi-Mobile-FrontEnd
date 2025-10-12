@@ -120,6 +120,7 @@ class _HomeView extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final tx = vm.transactions[index];
                   return TransactionCard(
+                    id: tx.id,
                     title: tx.title,
                     amount: tx.amount,
                     date: tx.transactionDate,

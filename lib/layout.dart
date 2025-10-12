@@ -10,10 +10,10 @@ class Layout extends StatelessWidget {
   int _getCurrentIndex(BuildContext context) {
     final location = GoRouterState.of(context).uri.toString();
     if (location.startsWith('/home')) return 0;
-    if (location.startsWith('/transaction')) return 1;
-    if (location.startsWith('/budget')) return 2;
+    if (location.startsWith('/transactions')) return 1;
+    if (location.startsWith('/budgets')) return 2;
     if (location.startsWith('/profile')) return 3;
-    return 0;
+    return 5;
   }
 
   @override
@@ -22,13 +22,6 @@ class Layout extends StatelessWidget {
 
     return Scaffold(
       body: child,
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          context.go('/add-form');
-        },
-        backgroundColor: Color(0xFF80CBC0),
-        child: Icon(Icons.add, color: Colors.white),
-      ),
       bottomNavigationBar: CustomNavigationBar(currentIndex: currentIndex),
     );
   }

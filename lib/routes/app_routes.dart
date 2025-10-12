@@ -1,4 +1,4 @@
-import 'package:cashi_finance_app/data/models/user_model.dart';
+import '../data/models/user_model.dart';
 import 'package:go_router/go_router.dart';
 import '../presentation/pages/login_page.dart';
 import '../presentation/pages/home_page.dart';
@@ -7,6 +7,7 @@ import '../presentation/pages/add_form.dart';
 import '../presentation/pages/budget_page.dart';
 import '../presentation/pages/profile_page.dart';
 import '../presentation/pages/transaction_page.dart';
+import '../presentation/pages/transaction_detail_page.dart';
 import '../layout.dart';
 
 class AppRoutes {
@@ -37,7 +38,7 @@ class AppRoutes {
               builder: (context, state) => const AddFormPage(),
             ),
             GoRoute(
-              path: '/budget',
+              path: '/budgets',
               builder: (context, state) => const BudgetPage(),
             ),
             GoRoute(
@@ -45,8 +46,15 @@ class AppRoutes {
               builder: (context, state) => const ProfilePage(),
             ),
             GoRoute(
-              path: '/transaction',
+              path: '/transactions',
               builder: (context, state) => const TransactionPage(),
+            ),
+            GoRoute(
+              path: "/transaction/:id",
+              builder: (context, state) {
+                final id = int.parse(state.pathParameters['id']!);
+                return TransactionDetailPage(transactionId: id);
+              },
             ),
           ],
         ),

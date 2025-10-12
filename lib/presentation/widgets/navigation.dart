@@ -19,6 +19,8 @@ class CustomNavigationBar extends StatelessWidget {
       case 3:
         context.go('/profile');
         break;
+      default:
+        break;
     }
   }
 
