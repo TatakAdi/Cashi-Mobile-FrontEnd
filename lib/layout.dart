@@ -7,13 +7,13 @@ class Layout extends StatelessWidget {
 
   const Layout({super.key, required this.child});
 
-  int _getCurrentIndex(BuildContext context) {
+  int? _getCurrentIndex(BuildContext context) {
     final location = GoRouterState.of(context).uri.toString();
     if (location.startsWith('/home')) return 0;
     if (location.startsWith('/transactions')) return 1;
     if (location.startsWith('/budgets')) return 2;
     if (location.startsWith('/profile')) return 3;
-    return 5;
+    return null;
   }
 
   @override
@@ -22,7 +22,9 @@ class Layout extends StatelessWidget {
 
     return Scaffold(
       body: child,
-      bottomNavigationBar: CustomNavigationBar(currentIndex: currentIndex),
+      bottomNavigationBar: CustomNavigationBar(
+        currentIndex: currentIndex ?? -1,
+      ),
     );
   }
 }

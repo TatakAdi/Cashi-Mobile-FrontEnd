@@ -11,10 +11,10 @@ class CustomNavigationBar extends StatelessWidget {
         context.go('/home');
         break;
       case 1:
-        context.go('/transaction');
+        context.go('/transactions');
         break;
       case 2:
-        context.go('/budget');
+        context.go('/budgets');
         break;
       case 3:
         context.go('/profile');
@@ -26,12 +26,13 @@ class CustomNavigationBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool noActiveItem = currentIndex < 0 || currentIndex > 3;
     return BottomNavigationBar(
       type: BottomNavigationBarType.fixed,
       backgroundColor: Color(0xFF80cbc0),
-      currentIndex: currentIndex,
+      currentIndex: noActiveItem ? 0 : currentIndex,
       onTap: (index) => _onItemTapped(context, index),
-      selectedItemColor: Colors.black,
+      selectedItemColor: noActiveItem ? Colors.grey : Colors.black,
       unselectedItemColor: Colors.grey,
       items: [
         BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
