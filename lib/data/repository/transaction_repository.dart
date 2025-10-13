@@ -37,7 +37,7 @@ class TransactionRepository {
     }
   }
 
-  Future<TransactionModel> createTrasaction(
+  Future<String> createTrasaction(
     String transactionName,
     DateTime transactionDate,
     int amount,

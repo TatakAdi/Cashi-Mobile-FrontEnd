@@ -27,6 +27,8 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
 
   late TransactionRepository _repository;
 
+  bool _isLoading = false;
+
   @override
   void initState() {
     super.initState();
@@ -46,8 +48,12 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
 
   Future<void> _submit() async {
     if (_formKey.currentState!.validate()) {
+      setState(() {
+        _isLoading = true;
+      });
+
       try {
-        final result = await _repository.createTrasaction(
+        await _repository.createTrasaction(
           _nameController.text,
           _selectedDate,
           int.parse(_amountController.text),
@@ -57,15 +63,36 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
           _noteController.text,
         );
 
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(result.toString())));
-
-        Navigator.pop(context); // balik ke halaman sebelumnya
+        if (mounted) {
+          await showDialog(
+            context: context,
+            builder: (_) => AlertDialog(
+              title: Text("Sukses"),
+              content: Text("Transaksi berhasil dibuat"),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    context.pop();
+                    context.go("/home");
+                  },
+                  child: Text("OK"),
+                ),
+              ],
+            ),
+          );
+        }
+        // balik ke halaman sebelumnya
       } catch (e) {
+        if (!mounted) return;
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(SnackBar(content: Text("Gagal membuat transaksi: $e")));
+      } finally {
+        if (mounted) {
+          setState(() {
+            _isLoading = false;
+          });
+        }
       }
     }
   }
@@ -266,10 +293,19 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
                 ),
                 maxLines: 3,
               ),
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
               ElevatedButton(
-                onPressed: _submit,
-                child: const Text("Buat Transaksi"),
+                onPressed: _isLoading ? null : _submit,
+                child: _isLoading
+                    ? SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: CircularProgressIndicator(
+                          color: Colors.white,
+                          strokeWidth: 2,
+                        ),
+                      )
+                    : Text("Buat Transaksi"),
               ),
             ],
           ),
