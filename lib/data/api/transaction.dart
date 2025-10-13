@@ -26,4 +26,33 @@ class TransactionApi {
       throw Exception("Gagal ambil detail transaksi: ${response.body}");
     }
   }
+
+  Future<Map<String, dynamic>> createTransaction(
+    String transactionName,
+    DateTime transactionDate,
+    int amount,
+    String category,
+    String type,
+    String? budget,
+    String? note,
+  ) async {
+    final response = await client.post(
+      "/transactions/transaction",
+      body: {
+        "transactionName": transactionName,
+        "transactionDate": transactionDate.toIso8601String(),
+        "amount": amount,
+        "type": type,
+        "category": category,
+        "budget": budget,
+        "note": note,
+      },
+    );
+
+    if (response.statusCode == 201) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception("Pembuatan transaksi gagal: ${response.body}");
+    }
+  }
 }

@@ -36,4 +36,26 @@ class TransactionRepository {
       throw Exception("Gagal ambil detail transaksi: $e");
     }
   }
+
+  Future<TransactionModel> createTrasaction(
+    String transactionName,
+    DateTime transactionDate,
+    int amount,
+    String category,
+    String type,
+    String? budget,
+    String? note,
+  ) async {
+    final result = await api.createTransaction(
+      transactionName,
+      transactionDate,
+      amount,
+      category,
+      type,
+      budget,
+      note,
+    );
+
+    return result['message'] ?? "Transaksi berhasil dibuat";
+  }
 }

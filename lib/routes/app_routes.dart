@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../presentation/pages/login_page.dart';
 import '../presentation/pages/home_page.dart';
 import '../presentation/pages/register_page.dart';
-import '../presentation/pages/add_form.dart';
+import '../presentation/pages/add_transation_page.dart';
 import '../presentation/pages/budget_page.dart';
 import '../presentation/pages/profile_page.dart';
 import '../presentation/pages/transaction_page.dart';
@@ -34,8 +34,8 @@ class AppRoutes {
               },
             ),
             GoRoute(
-              path: '/add',
-              builder: (context, state) => const AddFormPage(),
+              path: '/addTransaction',
+              builder: (context, state) => const AddTransactionPage(),
             ),
             GoRoute(
               path: '/budgets',
