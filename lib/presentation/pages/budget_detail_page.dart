@@ -7,6 +7,7 @@ import '../../data/repository/budget_repository.dart';
 import '../../core/services/network_client.dart';
 import '../../core/services/storage.service.dart';
 import '../view/budget_detail_viewmodel.dart';
+import '../widgets/transaction_perbudget_card.dart';
 
 class BudgetDetailPage extends StatelessWidget {
   final int budgetId;
@@ -377,54 +378,11 @@ class _BudgetDetailView extends StatelessWidget {
                           itemCount: budget.transactions.length,
                           itemBuilder: (context, index) {
                             final transaction = budget.transactions[index];
-                            return Card(
-                              elevation: 1,
-                              margin: EdgeInsets.only(bottom: 8),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: ListTile(
-                                contentPadding: EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 8,
-                                ),
-                                leading: Container(
-                                  width: 48,
-                                  height: 48,
-                                  decoration: BoxDecoration(
-                                    color: Color(0xFF80CBC4).withOpacity(0.2),
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: Icon(
-                                    Icons.shopping_bag_outlined,
-                                    color: Color(0xFF4DB6AC),
-                                  ),
-                                ),
-                                title: Text(
-                                  transaction.transactionName,
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 15,
-                                  ),
-                                ),
-                                subtitle: Text(
-                                  DateFormat(
-                                    'dd MMM yyyy, HH:mm',
-                                  ).format(transaction.transactionDate),
-                                  style: TextStyle(
-                                    color: Colors.grey[600],
-                                    fontSize: 13,
-                                  ),
-                                ),
-                                trailing: Text(
-                                  "Rp ${NumberFormat('#,###', 'id_ID').format(transaction.amount)}",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 15,
-                                    color: Colors.red,
-                                  ),
-                                ),
-                              ),
+                            return TransactionPerbudgetCard(
+                              id: transaction.id,
+                              title: transaction.transactionName,
+                              amount: transaction.amount,
+                              date: transaction.transactionDate,
                             );
                           },
                         ),

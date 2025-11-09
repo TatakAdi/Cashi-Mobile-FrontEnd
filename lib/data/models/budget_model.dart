@@ -55,11 +55,13 @@ class BudgetModel {
 }
 
 class BudgetTransaction {
+  final int id;
   final String transactionName;
   final double amount;
   final DateTime transactionDate;
 
   BudgetTransaction({
+    required this.id,
     required this.transactionName,
     required this.amount,
     required this.transactionDate,
@@ -67,6 +69,9 @@ class BudgetTransaction {
 
   factory BudgetTransaction.fromJson(Map<String, dynamic> json) {
     return BudgetTransaction(
+      id: json['id'] is int
+          ? json['id']
+          : (json['id'] != null ? int.parse(json['id'].toString()) : 0),
       transactionName: json['transactionName'] ?? '',
       amount: _parseDouble(json['amount']),
       transactionDate: json['transactionDate'] != null
