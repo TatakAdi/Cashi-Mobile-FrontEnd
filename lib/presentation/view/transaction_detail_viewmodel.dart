@@ -30,4 +30,22 @@ class TransactionDetailViewmodel extends ChangeNotifier {
       notifyListeners();
     }
   }
+
+  Future<bool> deleteTransaction(int id) async {
+    _loading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _transactionRepository.deleteTransaction(id);
+      _loading = false;
+      notifyListeners();
+      return true;
+    } catch (e) {
+      _errorMessage = e.toString();
+      _loading = false;
+      notifyListeners();
+      return false;
+    }
+  }
 }

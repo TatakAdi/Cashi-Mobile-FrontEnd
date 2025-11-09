@@ -56,10 +56,12 @@ class TransactionApi {
     }
   }
 
-  Future<String?> deleteTransaction(int id) async {
+  Future<Map<String, dynamic>> deleteTransaction(int id) async {
     final response = await client.delete("/transactions/transaction/$id");
-    if (response != null) {
-      return "Berhasil menghapus transaksi";
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception("Penghapusan transaksi gagal: ${response.body}");
     }
   }
 }

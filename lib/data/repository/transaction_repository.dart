@@ -58,4 +58,15 @@ class TransactionRepository {
 
     return result['message'] ?? "Transaksi berhasil dibuat";
   }
+
+  Future<String> deleteTransaction(int id) async {
+    try {
+      final result = await api.deleteTransaction(id);
+      return result['message'] ?? "Transaksi berhasil dihapus";
+    } on UnauthorizedException {
+      rethrow;
+    } catch (e) {
+      throw Exception("Gagal menghapus transaksi: $e");
+    }
+  }
 }

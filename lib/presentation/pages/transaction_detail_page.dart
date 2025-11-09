@@ -151,6 +151,15 @@ void _showDeleteConfirmationDialog(
   BuildContext context,
   TransactionDetailViewmodel vm,
 ) {
+  final transactionId = vm.transaction?.id;
+
+  if (transactionId == null) {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text("ID transaksi tidak ditemukan")));
+    return;
+  }
+
   showDialog(
     context: context,
     builder: (BuildContext dialogContext) {
@@ -168,14 +177,30 @@ void _showDeleteConfirmationDialog(
             child: Text("Batal", style: TextStyle(color: Colors.grey)),
           ),
           ElevatedButton(
-            onPressed: () {
+            onPressed: () async {
               Navigator.of(dialogContext).pop();
-              // TODO: Implementasi fungsi hapus transaksi
-              // vm.deleteTransaction();
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text("Transaksi berhasil dihapus")),
-              );
-              context.pop();
+
+              // Panggil method delete dari viewmodel
+              final success = await vm.deleteTransaction(transactionId);
+
+              if (success) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text("Transaksi berhasil dihapus"),
+                    backgroundColor: Colors.green,
+                  ),
+                );
+                context.pop();
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      vm.errorMessage ?? "Gagal menghapus transaksi",
+                    ),
+                    backgroundColor: Colors.red,
+                  ),
+                );
+              }
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.red,
