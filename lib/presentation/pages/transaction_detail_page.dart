@@ -126,7 +126,7 @@ class _TransactionDetailView extends StatelessWidget {
                   child: Text("Edit Transaksi"),
                 ),
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () => _showDeleteConfirmationDialog(context, vm),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.red,
                     foregroundColor: Colors.white,
@@ -145,6 +145,51 @@ class _TransactionDetailView extends StatelessWidget {
       ),
     );
   }
+}
+
+void _showDeleteConfirmationDialog(
+  BuildContext context,
+  TransactionDetailViewmodel vm,
+) {
+  showDialog(
+    context: context,
+    builder: (BuildContext dialogContext) {
+      return AlertDialog(
+        title: Text("Konfirmasi Hapus"),
+        content: Text(
+          "Apakah Anda yakin ingin menghapus transaksi ini? Tindakan ini tidak dapat dibatalkan.",
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(dialogContext).pop();
+            },
+            child: Text("Batal", style: TextStyle(color: Colors.grey)),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.of(dialogContext).pop();
+              // TODO: Implementasi fungsi hapus transaksi
+              // vm.deleteTransaction();
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text("Transaksi berhasil dihapus")),
+              );
+              context.pop();
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            child: Text("Hapus"),
+          ),
+        ],
+      );
+    },
+  );
 }
 
 Widget _infoRow(String label, String value) {

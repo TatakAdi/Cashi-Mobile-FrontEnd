@@ -55,4 +55,11 @@ class TransactionApi {
       throw Exception("Pembuatan transaksi gagal: ${response.body}");
     }
   }
+
+  Future<String?> deleteTransaction(int id) async {
+    final response = await client.delete("/transactions/transaction/$id");
+    if (response != null) {
+      return "Berhasil menghapus transaksi";
+    }
+  }
 }

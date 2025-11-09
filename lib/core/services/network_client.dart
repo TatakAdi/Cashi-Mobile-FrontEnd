@@ -40,6 +40,37 @@ class NetworkClient {
     return response;
   }
 
+  Future<http.Response> put(String path, {Map<String, dynamic>? body}) async {
+    final token = await storage.getToken();
+    final headers = {
+      'Content-Type': 'application/json',
+      if (token != null) 'Authorization': 'Bearer $token',
+    };
+    final response = await _client.put(
+      Uri.parse('${AppConfig.apiBaseUrl}$path'),
+      headers: headers,
+      body: body != null ? jsonEncode(body) : null,
+    );
+
+    _handleUnauthorized(response);
+    return response;
+  }
+
+  Future<http.Response> delete(String path) async {
+    final token = await storage.getToken();
+    final headers = {
+      'Content-Type': 'application/json',
+      if (token != null) 'Authorization': 'Bearer $token',
+    };
+    final response = await _client.delete(
+      Uri.parse('${AppConfig.apiBaseUrl}$path'),
+      headers: headers,
+    );
+
+    _handleUnauthorized(response);
+    return response;
+  }
+
   void _handleUnauthorized(http.Response response) {
     if (response.statusCode == 401) {
       // Handle unauthorized access, e.g., by clearing the token
