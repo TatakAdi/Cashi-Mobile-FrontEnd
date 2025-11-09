@@ -8,6 +8,7 @@ import '../presentation/pages/budget_page.dart';
 import '../presentation/pages/profile_page.dart';
 import '../presentation/pages/transaction_page.dart';
 import '../presentation/pages/transaction_detail_page.dart';
+import '../presentation/pages/budget_detail_page.dart';
 import '../layout.dart';
 
 class AppRoutes {
@@ -54,6 +55,13 @@ class AppRoutes {
               builder: (context, state) {
                 final id = int.parse(state.pathParameters['id']!);
                 return TransactionDetailPage(transactionId: id);
+              },
+            ),
+            GoRoute(
+              path: "/budget/:id",
+              builder: (context, state) {
+                final id = int.parse(state.pathParameters['id']!);
+                return BudgetDetailPage(budgetId: id);
               },
             ),
           ],

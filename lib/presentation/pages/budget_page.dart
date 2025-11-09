@@ -111,6 +111,7 @@ class _BudgetView extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final tx = vm.budget[index];
                   return BudgetCard(
+                    id: tx.id,
                     budgetName: tx.budgetName,
                     amountLimit: tx.amountLimit,
                     curentAmount: tx.currentAmount,

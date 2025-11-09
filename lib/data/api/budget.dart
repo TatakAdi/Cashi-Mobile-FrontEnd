@@ -15,4 +15,25 @@ class BudgetApi {
       throw Exception("Gagal ambil data budget: ${response.body}");
     }
   }
+
+  Future<Map<String, dynamic>> getOneBudget(int id) async {
+    final response = await client.get("/budgets/budget/$id");
+
+    if (response.statusCode == 200) {
+      final body = jsonDecode(response.body);
+      return body['data'] as Map<String, dynamic>;
+    } else {
+      throw Exception("Gagal ambil detail budget: ${response.body}");
+    }
+  }
+
+  Future<Map<String, dynamic>> deleteBudget(int id) async {
+    final response = await client.delete("/budgets/budget/$id");
+
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception("Penghapusan budget gagal: ${response.body}");
+    }
+  }
 }

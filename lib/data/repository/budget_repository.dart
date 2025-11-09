@@ -22,4 +22,26 @@ class BudgetRepository {
       throw Exception("Gagal ambil data budget: $e");
     }
   }
+
+  Future<BudgetModel> getOneBudget(int id) async {
+    try {
+      final result = await api.getOneBudget(id);
+      return BudgetModel.fromJson(result);
+    } on UnauthorizedException {
+      rethrow;
+    } catch (e) {
+      throw Exception("Gagal ambil detail budget: $e");
+    }
+  }
+
+  Future<String> deleteBudget(int id) async {
+    try {
+      final result = await api.deleteBudget(id);
+      return result['message'] ?? "Budget berhasil dihapus";
+    } on UnauthorizedException {
+      rethrow;
+    } catch (e) {
+      throw Exception("Gagal menghapus budget: $e");
+    }
+  }
 }

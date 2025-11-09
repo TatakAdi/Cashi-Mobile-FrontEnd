@@ -6,6 +6,7 @@ class BudgetModel {
   final int year;
   final double currentAmount;
   final double amountLimit;
+  final List<BudgetTransaction> transactions;
 
   BudgetModel({
     required this.id,
@@ -15,21 +16,73 @@ class BudgetModel {
     required this.year,
     required this.amountLimit,
     required this.currentAmount,
+    required this.transactions,
   });
 
   factory BudgetModel.fromJson(Map<String, dynamic> json) {
     return BudgetModel(
-      id: json['id'],
-      budgetName: json['budgetName'],
-      category: json['category'],
-      month: json['Month'],
-      year: json['Year'],
-      amountLimit: json['amount_limit'] is double
-          ? json['amount_limit']
-          : double.parse(json['amount_limit'].toString()),
-      currentAmount: json['current_amount'] is double
-          ? json['current_amount']
-          : double.parse(json['current_amount'].toString()),
+      id: json['id'] is int
+          ? json['id']
+          : (json['id'] != null ? int.parse(json['id'].toString()) : 0),
+      budgetName: json['budgetName'] ?? '',
+      category: json['category'] ?? '',
+      month: json['Month'] ?? '',
+      year: json['Year'] is int
+          ? json['Year']
+          : (json['Year'] != null
+                ? int.parse(json['Year'].toString())
+                : DateTime.now().year),
+      amountLimit: _parseDouble(json['amount_limit']),
+      currentAmount: _parseDouble(json['current_amount']),
+      transactions:
+          (json['transactions'] as List<dynamic>?)
+              ?.map((t) => BudgetTransaction.fromJson(t))
+              .toList() ??
+          [],
     );
+  }
+
+  static double _parseDouble(dynamic value) {
+    if (value == null) return 0.0;
+    if (value is double) return value;
+    if (value is int) return value.toDouble();
+    try {
+      return double.parse(value.toString());
+    } catch (e) {
+      return 0.0;
+    }
+  }
+}
+
+class BudgetTransaction {
+  final String transactionName;
+  final double amount;
+  final DateTime transactionDate;
+
+  BudgetTransaction({
+    required this.transactionName,
+    required this.amount,
+    required this.transactionDate,
+  });
+
+  factory BudgetTransaction.fromJson(Map<String, dynamic> json) {
+    return BudgetTransaction(
+      transactionName: json['transactionName'] ?? '',
+      amount: _parseDouble(json['amount']),
+      transactionDate: json['transactionDate'] != null
+          ? DateTime.parse(json['transactionDate'])
+          : DateTime.now(),
+    );
+  }
+
+  static double _parseDouble(dynamic value) {
+    if (value == null) return 0.0;
+    if (value is double) return value;
+    if (value is int) return value.toDouble();
+    try {
+      return double.parse(value.toString());
+    } catch (e) {
+      return 0.0;
+    }
   }
 }
