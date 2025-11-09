@@ -96,6 +96,14 @@ class _BudgetView extends StatelessWidget {
           ),
         ],
       ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {
+          context.go('/addBudget');
+        },
+        backgroundColor: Color(0xFF80CBC0),
+        icon: Icon(Icons.add, color: Colors.white),
+        label: Text("Tambah Budget", style: TextStyle(color: Colors.white)),
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(16),
         child: Column(

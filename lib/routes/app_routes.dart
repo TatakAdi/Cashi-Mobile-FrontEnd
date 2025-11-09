@@ -9,6 +9,7 @@ import '../presentation/pages/profile_page.dart';
 import '../presentation/pages/transaction_page.dart';
 import '../presentation/pages/transaction_detail_page.dart';
 import '../presentation/pages/budget_detail_page.dart';
+import '../presentation/pages/add_budget_page.dart';
 import '../layout.dart';
 
 class AppRoutes {
@@ -37,6 +38,10 @@ class AppRoutes {
             GoRoute(
               path: '/addTransaction',
               builder: (context, state) => const AddTransactionPage(),
+            ),
+            GoRoute(
+              path: '/addBudget',
+              builder: (context, state) => const AddBudgetPage(),
             ),
             GoRoute(
               path: '/budgets',
