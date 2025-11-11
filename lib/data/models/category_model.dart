@@ -18,4 +18,8 @@ class CategoryModel {
       type: json['type'],
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {'id': id, 'categoryName': categoryName, 'type': type};
+  }
 }

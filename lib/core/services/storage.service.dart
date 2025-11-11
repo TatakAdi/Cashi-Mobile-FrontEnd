@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:cashi_finance_app/data/models/category_model.dart';
 import 'package:cashi_finance_app/data/models/user_model.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -33,5 +34,23 @@ class StorageService {
 
   Future<void> deleteUser() async {
     await _storage.delete(key: 'user_data');
+  }
+
+  Future<void> saveCategory(CategoryModel category) async {
+    final categoryJson = jsonEncode(category.toJson());
+    await _storage.write(key: 'category_data', value: categoryJson);
+  }
+
+  Future<CategoryModel?> getCategory() async {
+    final categoryJson = await _storage.read(key: 'category_data');
+    if (categoryJson != null) {
+      final Map<String, dynamic> userMap = jsonDecode(categoryJson);
+      return CategoryModel.fromJson(userMap);
+    }
+    return null;
+  }
+
+  Future<void> deleteCategory() async {
+    await _storage.delete(key: 'category_data');
   }
 }
