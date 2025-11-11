@@ -25,6 +25,33 @@ class CategoryRepository {
     }
   }
 
+  // Get categories from storage first, if empty fetch from API
+  Future<List<CategoryModel>> getCategoriesFromStorageOrFetch() async {
+    try {
+      // Try to get from storage first
+      final cachedCategories = await storage.getCategories();
+
+      if (cachedCategories.isNotEmpty) {
+        return cachedCategories;
+      }
+
+      // If storage is empty, fetch from API
+      final result = await api.getAllCategory();
+      final categories = result
+          .map((json) => CategoryModel.fromJson(json))
+          .toList();
+
+      // Save to storage for future use
+      await storage.saveCategories(categories);
+
+      return categories;
+    } on UnauthorizedException {
+      rethrow;
+    } catch (e) {
+      throw Exception("Gagal ambil data kategori: $e");
+    }
+  }
+
   Future<CategoryModel> getOneCategory(int id) async {
     try {
       final result = await api.getOneCategory(id);

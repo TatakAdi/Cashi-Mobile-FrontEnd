@@ -36,11 +36,13 @@ class StorageService {
     await _storage.delete(key: 'user_data');
   }
 
+  // Save single category (for backward compatibility)
   Future<void> saveCategory(CategoryModel category) async {
     final categoryJson = jsonEncode(category.toJson());
     await _storage.write(key: 'category_data', value: categoryJson);
   }
 
+  // Get single category (for backward compatibility)
   Future<CategoryModel?> getCategory() async {
     final categoryJson = await _storage.read(key: 'category_data');
     if (categoryJson != null) {
@@ -50,7 +52,31 @@ class StorageService {
     return null;
   }
 
+  // Delete single category (for backward compatibility)
   Future<void> deleteCategory() async {
     await _storage.delete(key: 'category_data');
+  }
+
+  // Save list of categories (new - for user categories)
+  Future<void> saveCategories(List<CategoryModel> categories) async {
+    final categoriesJson = jsonEncode(
+      categories.map((cat) => cat.toJson()).toList(),
+    );
+    await _storage.write(key: 'user_categories', value: categoriesJson);
+  }
+
+  // Get list of categories
+  Future<List<CategoryModel>> getCategories() async {
+    final categoriesJson = await _storage.read(key: 'user_categories');
+    if (categoriesJson != null) {
+      final List<dynamic> categoriesList = jsonDecode(categoriesJson);
+      return categoriesList.map((cat) => CategoryModel.fromJson(cat)).toList();
+    }
+    return [];
+  }
+
+  // Delete list of categories
+  Future<void> deleteCategories() async {
+    await _storage.delete(key: 'user_categories');
   }
 }

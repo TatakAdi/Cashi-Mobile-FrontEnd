@@ -34,6 +34,24 @@ class BudgetRepository {
     }
   }
 
+  Future<String> createBudget(
+    String budgetName,
+    int amount,
+    String category,
+    String month,
+    int year,
+  ) async {
+    final result = await api.createBudget(
+      budgetName,
+      amount,
+      category,
+      month,
+      year,
+    );
+
+    return result['message'] ?? "Budget berhasil dibuat";
+  }
+
   Future<String> deleteBudget(int id) async {
     try {
       final result = await api.deleteBudget(id);
