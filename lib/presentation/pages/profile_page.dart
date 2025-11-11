@@ -213,6 +213,26 @@ class _ProfileView extends StatelessWidget {
 
                     // Categories Section
                     _buildSectionHeader('Kategori Saya'),
+                    SizedBox(height: 8),
+
+                    // View All Categories Button
+                    TextButton.icon(
+                      onPressed: () {
+                        context.push('/category');
+                      },
+                      style: TextButton.styleFrom(
+                        foregroundColor: Color(0xFF4DB6AC),
+                        padding: EdgeInsets.symmetric(vertical: 8),
+                      ),
+                      icon: Icon(Icons.list_alt, size: 18),
+                      label: Text(
+                        'Lihat Semua Kategori',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
                     SizedBox(height: 12),
 
                     // Income Categories

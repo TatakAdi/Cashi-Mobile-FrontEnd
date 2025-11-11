@@ -24,4 +24,42 @@ class CategoryRepository {
       throw Exception("Gagal ambil data budget: $e");
     }
   }
+
+  Future<CategoryModel> getOneCategory(int id) async {
+    try {
+      final result = await api.getOneCategory(id);
+      return CategoryModel.fromJson(result);
+    } on UnauthorizedException {
+      rethrow;
+    } catch (e) {
+      throw Exception("Gagal ambil data kategori: $e");
+    }
+  }
+
+  Future<String> deleteCategory(int id) async {
+    try {
+      final result = await api.deleteCategory(id);
+      final message = result['message'] ?? 'Kategori berhasil dihapus';
+      return message;
+    } on UnauthorizedException {
+      rethrow;
+    } catch (e) {
+      throw Exception("Gagal menghapus kategori: $e");
+    }
+  }
+
+  Future<String> deleteCategoryWithRelations(int id) async {
+    try {
+      // Untuk force delete kategori yang memiliki relasi
+      // Backend harus menyediakan endpoint khusus atau query parameter
+      final result = await api.deleteCategory(id);
+      final message =
+          result['message'] ?? 'Kategori dan relasi berhasil dihapus';
+      return message;
+    } on UnauthorizedException {
+      rethrow;
+    } catch (e) {
+      throw Exception("Gagal menghapus kategori dengan relasi: $e");
+    }
+  }
 }

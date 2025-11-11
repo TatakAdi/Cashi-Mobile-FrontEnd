@@ -10,6 +10,9 @@ import '../presentation/pages/transaction_page.dart';
 import '../presentation/pages/transaction_detail_page.dart';
 import '../presentation/pages/budget_detail_page.dart';
 import '../presentation/pages/add_budget_page.dart';
+import '../presentation/pages/category_list_page.dart';
+import '../presentation/pages/category_detail_page.dart';
+import '../presentation/pages/add_category_page.dart';
 import '../layout.dart';
 
 class AppRoutes {
@@ -50,6 +53,18 @@ class AppRoutes {
             GoRoute(
               path: '/profile',
               builder: (context, state) => const ProfilePage(),
+            ),
+            GoRoute(
+              path: '/category',
+              builder: (context, state) => const CategoryListPage(),
+            ),
+            GoRoute(
+              path: '/category/:id',
+              builder: (context, state) => const CategoryDetailPage(),
+            ),
+            GoRoute(
+              path: '/addCategory',
+              builder: (context, state) => const AddCategoryPage(),
             ),
             GoRoute(
               path: '/transactions',
