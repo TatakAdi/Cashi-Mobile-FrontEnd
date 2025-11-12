@@ -1,13 +1,16 @@
 import 'package:cashi_finance_app/data/repository/transaction_repository.dart';
 import 'package:cashi_finance_app/presentation/widgets/transaction_card.dart';
+import '../widgets/budget_card.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../data/repository/auth_repository.dart';
+import '../../data/repository/budget_repository.dart';
 import '../../data/models/user_model.dart';
 import '../../data/api/auth.dart';
 import '../../data/api/transaction.dart';
+import '../../data/api/budget.dart';
 import '../../core/services/network_client.dart';
 import '../../core/services/storage.service.dart';
 import '../view/home_viewmodel.dart';
@@ -22,16 +25,18 @@ class HomePage extends StatelessWidget {
     final client = NetworkClient(storage);
     final authApi = AuthApi(client);
     final trasanctionApi = TransactionApi(client);
+    final budgetApi = BudgetApi(client);
     final authRepository = AuthRepository(api: authApi, storage: storage);
     final transactionRepository = TransactionRepository(
       api: trasanctionApi,
       storage: storage,
     );
+    final budgetRepository = BudgetRepository(api: budgetApi, storage: storage);
 
     return ChangeNotifierProvider(
       create: (_) =>
-          HomeViewmodel(authRepository, transactionRepository)
-            ..loadUserAndTransactions(args: user),
+          HomeViewmodel(authRepository, transactionRepository, budgetRepository)
+            ..loadBudgetAndTransactions(args: user),
       child: _HomeView(),
     );
   }
@@ -148,6 +153,37 @@ class _HomeView extends StatelessWidget {
               style: TextStyle(fontSize: 15.0, color: Color(0xFF6B7280)),
             ),
             SizedBox(height: 8),
+            if (vm.budgets.isEmpty)
+              Center(child: Text("No budgets found"))
+            else
+              ListView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: vm.budgets.length > 2 ? 2 : vm.budgets.length,
+                itemBuilder: (context, index) {
+                  final tx = vm.budgets[index];
+                  return BudgetCard(
+                    id: tx.id,
+                    category: tx.category,
+                    budgetName: tx.budgetName,
+                    amountLimit: tx.amountLimit,
+                    curentAmount: tx.currentAmount,
+                    month: tx.month,
+                    year: tx.year,
+                  );
+                },
+              ),
+            SizedBox(height: 12),
+            if (vm.budgets.isNotEmpty)
+              Center(
+                child: TextButton(
+                  onPressed: () => context.go('/budget'),
+                  child: Text(
+                    "Tampilkan Lebih Banyak",
+                    style: TextStyle(color: Color(0xFF80CBC0)),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
