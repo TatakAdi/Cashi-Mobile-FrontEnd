@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:cashi_finance_app/data/models/budget_model.dart';
-import 'package:cashi_finance_app/presentation/view/add_transaction_viewmodel.dart';
+import '../../data/models/budget_model.dart';
+import '../view/add_transaction_viewmodel.dart';
+import '../widgets/transaction_form/budget_card_carousel_item.dart';
+import '../widgets/transaction_form/nobudget_card_carousel_item.dart';
+import '../widgets/transaction_form/category_dropdown.dart';
+import '../widgets/transaction_form/type_transaction_radiolist_tile.dart';
+import '../widgets/transaction_form/date_input_textfield.dart';
+import '../widgets/transaction_form/amount_input_textfield.dart';
+import '../widgets/transaction_form/transaction_name_input_textfield.dart';
 import 'package:go_router/go_router.dart';
 
 class AddTransactionPage extends StatefulWidget {
@@ -96,67 +103,17 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
   // Build "No Budget" card
   Widget _buildNoBudgetCard(int index) {
     final isSelected = _viewModel.currentBudgetIndex == index;
-    return AnimatedContainer(
-      duration: Duration(milliseconds: 300),
-      margin: EdgeInsets.symmetric(
-        horizontal: 8,
-        vertical: isSelected ? 0 : 12,
-      ),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Colors.grey[300]!, Colors.grey[400]!],
-        ),
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: isSelected
-            ? [
-                BoxShadow(
-                  color: Colors.grey.withOpacity(0.3),
-                  spreadRadius: 2,
-                  blurRadius: 8,
-                  offset: Offset(0, 4),
-                ),
-              ]
-            : [],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: () {
+    return NobudgetCardCarouselItem(
+      index: index,
+      isSelected: isSelected,
+      animateToPage:
+          (int pageIndex, {required Duration duration, required Curve curve}) {
             _budgetPageController.animateToPage(
-              index,
-              duration: Duration(milliseconds: 300),
-              curve: Curves.easeInOut,
+              pageIndex,
+              duration: duration,
+              curve: curve,
             );
           },
-          child: Padding(
-            padding: EdgeInsets.all(20),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.block, size: 48, color: Colors.grey[600]),
-                SizedBox(height: 12),
-                Text(
-                  "Tanpa Budget",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.grey[800],
-                  ),
-                ),
-                SizedBox(height: 4),
-                Text(
-                  "Tidak menggunakan budget",
-                  style: TextStyle(fontSize: 14, color: Colors.grey[600]),
-                  textAlign: TextAlign.center,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 
@@ -165,150 +122,23 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
     final percentage = _viewModel.getBudgetPercentage(budget);
     final isOverBudget = _viewModel.isBudgetOverLimit(budget);
 
-    return AnimatedContainer(
-      duration: Duration(milliseconds: 300),
-      margin: EdgeInsets.symmetric(
-        horizontal: 8,
-        vertical: isSelected ? 0 : 12,
-      ),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: isOverBudget
-              ? [Color(0xFFEF5350), Color(0xFFE53935)]
-              : [Color(0xFF26A69A), Color(0xFF00897B)],
-        ),
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: isSelected
-            ? [
-                BoxShadow(
-                  color: Color(0xFF26A69A).withOpacity(0.4),
-                  spreadRadius: 2,
-                  blurRadius: 8,
-                  offset: Offset(0, 4),
-                ),
-              ]
-            : [],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: () {
+    return BudgetCardCarouselItem(
+      isSelected: isSelected,
+      index: index,
+      percentage: percentage,
+      isOverBudget: isOverBudget,
+      budgetName: budget.budgetName,
+      category: budget.category,
+      currentAmount: budget.currentAmount.toDouble(),
+      amountLimit: budget.amountLimit.toDouble(),
+      animateToPage:
+          (int pageIndex, {required Duration duration, required Curve curve}) {
             _budgetPageController.animateToPage(
-              index,
-              duration: Duration(milliseconds: 300),
-              curve: Curves.easeInOut,
+              pageIndex,
+              duration: duration,
+              curve: curve,
             );
           },
-          child: Padding(
-            padding: EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            budget.budgetName,
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          SizedBox(height: 4),
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.3),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              budget.category,
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Icon(
-                      isOverBudget
-                          ? Icons.warning_amber
-                          : Icons.account_balance_wallet,
-                      color: Colors.white,
-                      size: 32,
-                    ),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          NumberFormat.currency(
-                            locale: 'id_ID',
-                            symbol: 'Rp ',
-                            decimalDigits: 0,
-                          ).format(budget.currentAmount),
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
-                        Text(
-                          "${percentage.toStringAsFixed(0)}%",
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 4),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: percentage / 100,
-                        backgroundColor: Colors.white.withOpacity(0.3),
-                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                        minHeight: 6,
-                      ),
-                    ),
-                    SizedBox(height: 4),
-                    Text(
-                      "dari ${NumberFormat.currency(locale: 'id_ID', symbol: 'Rp ', decimalDigits: 0).format(budget.amountLimit)}",
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.white.withOpacity(0.9),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 
@@ -347,159 +177,31 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
           key: _formKey,
           child: ListView(
             children: [
-              TextFormField(
-                controller: _nameController,
-                decoration: InputDecoration(
-                  labelText: "Nama Transaksi",
-                  enabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: Color(0xFF80CBC4)),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: Color(0xFF80CBC4)),
-                  ),
-                ),
-                validator: (val) =>
-                    val == null || val.isEmpty ? "Nama wajib diisi" : null,
-              ),
+              TransactionNameInputTextfield(controller: _nameController),
               SizedBox(height: 5),
-              TextFormField(
-                controller: _amountController,
-                decoration: InputDecoration(
-                  labelText: "Jumlah",
-                  enabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: Color(0xFF80CBC4)),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: Color(0xFF80CBC4)),
-                  ),
-                ),
-                keyboardType: TextInputType.number,
-                validator: (val) =>
-                    val == null || val.isEmpty ? "Jumlah wajib diisi" : null,
-              ),
+              AmountInputTextfield(controller: _amountController),
               SizedBox(height: 12),
-              InputDecorator(
-                decoration: InputDecoration(
-                  labelText: "Tanggal & Waktu",
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Color(0xFF80CBC4)),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Color(0xFF26A69A), width: 2),
-                  ),
-                ),
-                child: InkWell(
-                  onTap: () async {
-                    final pickedDate = await showDatePicker(
-                      context: context,
-                      initialDate: _viewModel.selectedDate,
-                      firstDate: DateTime(2020),
-                      lastDate: DateTime(2100),
-                    );
-                    if (pickedDate == null) return;
-
-                    final pickedTime = await showTimePicker(
-                      context: context,
-                      initialTime: TimeOfDay.fromDateTime(
-                        _viewModel.selectedDate,
-                      ),
-                    );
-
-                    if (pickedTime == null) return;
-
-                    final newDateTime = DateTime(
-                      pickedDate.year,
-                      pickedDate.month,
-                      pickedDate.day,
-                      pickedTime.hour,
-                      pickedTime.minute,
-                    );
-                    _viewModel.updateSelectedDate(newDateTime);
-                  },
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(vertical: 12, horizontal: 4),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          dateFormat.format(_viewModel.selectedDate),
-                          style: TextStyle(fontSize: 16),
-                        ),
-                        Icon(Icons.calendar_today, color: Color(0xFF80CBC4)),
-                      ],
-                    ),
-                  ),
-                ),
+              DateInputTextfield(
+                selectedDate: _viewModel.selectedDate,
+                onDateChanged: (newDate) =>
+                    _viewModel.updateSelectedDate(newDate),
+                dateFormat: dateFormat,
               ),
 
               SizedBox(height: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Tipe Transaksi",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                  ),
-                  RadioListTile(
-                    value: "Income",
-                    groupValue: _viewModel.selectedType,
-                    onChanged: (val) {
-                      _viewModel.updateSelectedType(val);
-                      if (_viewModel.budgets.isNotEmpty &&
-                          _budgetPageController.hasClients) {
-                        _budgetPageController.jumpToPage(0);
-                      }
-                    },
-                    title: Text("Income"),
-                  ),
-                  RadioListTile(
-                    value: "Expenses",
-                    groupValue: _viewModel.selectedType,
-                    onChanged: (val) {
-                      _viewModel.updateSelectedType(val);
-                      if (_viewModel.budgets.isNotEmpty &&
-                          _budgetPageController.hasClients) {
-                        _budgetPageController.jumpToPage(0);
-                      }
-                    },
-                    title: Text("Expenses"),
-                  ),
-                ],
+              TypeTransactionRadiolistTile(
+                selectedType: _viewModel.selectedType,
+                onChanged: (val) => _viewModel.updateSelectedType(val),
+                budgetPageController: _budgetPageController,
+                hasBudgets: _viewModel.budgets.isNotEmpty,
               ),
               SizedBox(height: 12),
-              DropdownButtonFormField<String>(
-                value: _viewModel.selectedCategory,
-                decoration: InputDecoration(
-                  labelText: "Kategori",
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Color(0xFF80CBC4)),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(
-                      color: Color(0xFF26A69A),
-                      width: 2,
-                    ),
-                  ),
-                ),
-                items: _viewModel.filteredCategories
-                    .map(
-                      (category) => DropdownMenuItem(
-                        value: category.categoryName,
-                        child: Text(category.categoryName),
-                      ),
-                    )
-                    .toList(),
+              CategoryDropdown(
+                selectedCategory: _viewModel.selectedCategory,
+                filteredCategories: _viewModel.filteredCategories,
                 onChanged: (val) => _viewModel.updateSelectedCategory(val),
                 validator: (val) => val == null ? "Pilih kategori" : null,
-                hint: _viewModel.filteredCategories.isEmpty
-                    ? Text(
-                        "Tidak ada kategori untuk ${_viewModel.selectedType ?? 'tipe ini'}",
-                      )
-                    : Text("Pilih Kategori"),
+                selectedType: _viewModel.selectedType,
               ),
 
               SizedBox(height: 12),
