@@ -19,7 +19,7 @@ class _AddCategoryPageState extends State<AddCategoryPage> {
   @override
   void initState() {
     super.initState();
-    _viewModel = AddCategoryViewModel.create();
+    _viewModel = AddCategoryViewModel();
     _viewModel.addListener(_onViewModelChanged);
   }
 
