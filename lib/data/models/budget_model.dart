@@ -42,6 +42,19 @@ class BudgetModel {
     );
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'budgetName': budgetName,
+      'category': category,
+      'Month': month,
+      'Year': year,
+      'amount_limit': amountLimit,
+      'current_amount': currentAmount,
+      'transactions': transactions.map((t) => t.toJson()).toList(),
+    };
+  }
+
   static double _parseDouble(dynamic value) {
     if (value == null) return 0.0;
     if (value is double) return value;
@@ -78,6 +91,15 @@ class BudgetTransaction {
           ? DateTime.parse(json['transactionDate'])
           : DateTime.now(),
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'transactionName': transactionName,
+      'amount': amount,
+      'transactionDate': transactionDate.toIso8601String(),
+    };
   }
 
   static double _parseDouble(dynamic value) {

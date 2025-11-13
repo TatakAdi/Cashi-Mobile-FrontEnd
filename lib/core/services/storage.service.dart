@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:cashi_finance_app/data/models/category_model.dart';
 import 'package:cashi_finance_app/data/models/user_model.dart';
+import 'package:cashi_finance_app/data/models/budget_model.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class StorageService {
@@ -78,5 +79,28 @@ class StorageService {
   // Delete list of categories
   Future<void> deleteCategories() async {
     await _storage.delete(key: 'user_categories');
+  }
+
+  // Save list of budgets
+  Future<void> saveBudgets(List<BudgetModel> budgets) async {
+    final budgetsJson = jsonEncode(
+      budgets.map((budget) => budget.toJson()).toList(),
+    );
+    await _storage.write(key: 'user_budgets', value: budgetsJson);
+  }
+
+  // Get list of budgets
+  Future<List<BudgetModel>> getBudgets() async {
+    final budgetsJson = await _storage.read(key: 'user_budgets');
+    if (budgetsJson != null) {
+      final List<dynamic> budgetsList = jsonDecode(budgetsJson);
+      return budgetsList.map((budget) => BudgetModel.fromJson(budget)).toList();
+    }
+    return [];
+  }
+
+  // Delete list of budgets
+  Future<void> deleteBudgets() async {
+    await _storage.delete(key: 'user_budgets');
   }
 }
