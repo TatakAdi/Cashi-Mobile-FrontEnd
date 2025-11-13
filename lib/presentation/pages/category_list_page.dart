@@ -74,21 +74,7 @@ class _CategoryListView extends StatelessWidget {
             child: ElevatedButton.icon(
               onPressed: () {
                 // TODO: Navigate to add category page
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Row(
-                      children: [
-                        Icon(Icons.info_outline, color: Colors.white),
-                        SizedBox(width: 12),
-                        Text('Fitur tambah kategori coming soon!'),
-                      ],
-                    ),
-                    behavior: SnackBarBehavior.floating,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                );
+                context.push("/addCategory");
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Color(0xFF80CBC4),

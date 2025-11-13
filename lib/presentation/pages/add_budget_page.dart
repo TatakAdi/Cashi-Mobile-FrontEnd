@@ -817,7 +817,7 @@ class _AddBudgetViewState extends State<_AddBudgetView> {
                           height: 52,
                           child: OutlinedButton(
                             onPressed: () {
-                              context.push("/budgets");
+                              context.pop();
                             },
                             style: OutlinedButton.styleFrom(
                               foregroundColor: Colors.grey[700],

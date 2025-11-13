@@ -165,10 +165,6 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text("Tambah Transaksi"),
-        leading: IconButton(
-          onPressed: () => context.go("/transactions"),
-          icon: Icon(Icons.arrow_back),
-        ),
         backgroundColor: Color(0xFF80CBC4),
       ),
       body: Padding(

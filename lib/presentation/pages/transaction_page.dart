@@ -98,7 +98,7 @@ class _TransactionView extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          context.go('/addTransaction');
+          context.push('/addTransaction');
         },
         backgroundColor: Color(0xFF80CBC0),
         icon: Icon(Icons.add, color: Colors.white),

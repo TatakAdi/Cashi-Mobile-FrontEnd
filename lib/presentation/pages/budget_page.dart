@@ -98,7 +98,7 @@ class _BudgetView extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          context.go('/addBudget');
+          context.push('/addBudget');
         },
         backgroundColor: Color(0xFF80CBC0),
         icon: Icon(Icons.add, color: Colors.white),
