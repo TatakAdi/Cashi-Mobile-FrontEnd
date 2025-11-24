@@ -40,7 +40,7 @@ class _LoginPageState extends State<LoginPage> {
         _passwordController.text,
       );
       if (!mounted) return;
-      context.go('/home', extra: user);
+      context.go('/', extra: user);
     } catch (er) {
       ScaffoldMessenger.of(
         context,

@@ -19,7 +19,7 @@ void main() async {
 
     try {
       await authRepository.getUser();
-      initialLocation = '/home';
+      initialLocation = '/';
     } catch (e) {
       initialLocation = '/login';
     }

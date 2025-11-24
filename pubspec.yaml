@@ -49,6 +49,7 @@ dev_dependencies:
     sdk: flutter
   drift_dev: ^2.28.3
   build_runner: ^2.9.0
+  mocktail: ^1.0.3
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

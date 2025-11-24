@@ -9,7 +9,7 @@ class Layout extends StatelessWidget {
 
   int? _getCurrentIndex(BuildContext context) {
     final location = GoRouterState.of(context).uri.toString();
-    if (location.startsWith('/home')) return 0;
+    if (location.startsWith('/')) return 0;
     if (location.startsWith('/transactions')) return 1;
     if (location.startsWith('/budgets')) return 2;
     if (location.startsWith('/profile')) return 3;

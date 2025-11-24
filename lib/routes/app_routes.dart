@@ -32,7 +32,7 @@ class AppRoutes {
           },
           routes: [
             GoRoute(
-              path: '/home',
+              path: '/',
               builder: (context, state) {
                 final user = state.extra as UserModel?;
                 return HomePage(user: user);

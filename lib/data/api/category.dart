@@ -43,6 +43,23 @@ class CategoryApi {
     }
   }
 
+  Future<Map<String, dynamic>> editCategory(
+    int id,
+    String? categoryName,
+    String? type,
+  ) async {
+    final response = await client.put(
+      "/categories/category/$id",
+      body: {"categoryName": categoryName, "type": type},
+    );
+
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception("Edit kategory gagal: ${response.body}");
+    }
+  }
+
   Future<Map<String, dynamic>> deleteCategory(int id) async {
     final response = await client.delete("/categories/category/$id");
 

@@ -177,7 +177,7 @@ class _HomeView extends StatelessWidget {
             if (vm.budgets.isNotEmpty)
               Center(
                 child: TextButton(
-                  onPressed: () => context.go('/budget'),
+                  onPressed: () => context.go('/budgets'),
                   child: Text(
                     "Tampilkan Lebih Banyak",
                     style: TextStyle(color: Color(0xFF80CBC0)),
