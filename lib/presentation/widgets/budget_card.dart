@@ -43,7 +43,7 @@ class BudgetCard extends StatelessWidget {
     }
     return InkWell(
       onTap: () {
-        context.push("/budget/$id");
+        context.push("/budgets/$id");
       },
       child: Container(
         margin: EdgeInsets.symmetric(vertical: 8, horizontal: 12),

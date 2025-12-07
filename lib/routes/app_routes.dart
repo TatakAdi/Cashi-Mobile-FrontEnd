@@ -40,16 +40,21 @@ class AppRoutes {
               },
             ),
             GoRoute(
-              path: '/addTransaction',
-              builder: (context, state) => const AddTransactionPage(),
-            ),
-            GoRoute(
-              path: '/addBudget',
-              builder: (context, state) => const AddBudgetPage(),
-            ),
-            GoRoute(
               path: '/budgets',
               builder: (context, state) => const BudgetPage(),
+              routes: [
+                GoRoute(
+                  path: '/add',
+                  builder: (context, state) => const AddBudgetPage(),
+                ),
+                GoRoute(
+                  path: "/:id",
+                  builder: (context, state) {
+                    final id = int.parse(state.pathParameters['id']!);
+                    return BudgetDetailPage(budgetId: id);
+                  },
+                ),
+              ],
             ),
             GoRoute(
               path: '/profile',
@@ -58,39 +63,40 @@ class AppRoutes {
             GoRoute(
               path: '/category',
               builder: (context, state) => const CategoryListPage(),
-            ),
-            GoRoute(
-              path: '/category/:id',
-              builder: (context, state) => const CategoryDetailPage(),
-            ),
-            GoRoute(
-              path: '/addCategory',
-              builder: (context, state) => const AddCategoryPage(),
-            ),
-            GoRoute(
-              path: '/editCategory/:id',
-              builder: (context, state) {
-                final id = int.parse(state.pathParameters['id']!);
-                return EditCategoryPage(categoryId: id);
-              },
+              routes: [
+                GoRoute(
+                  path: '/:id',
+                  builder: (context, state) => const CategoryDetailPage(),
+                ),
+                GoRoute(
+                  path: '/add',
+                  builder: (context, state) => const AddCategoryPage(),
+                ),
+                GoRoute(
+                  path: '/:id/edit',
+                  builder: (context, state) {
+                    final id = int.parse(state.pathParameters['id']!);
+                    return EditCategoryPage(categoryId: id);
+                  },
+                ),
+              ],
             ),
             GoRoute(
               path: '/transactions',
               builder: (context, state) => const TransactionPage(),
-            ),
-            GoRoute(
-              path: "/transaction/:id",
-              builder: (context, state) {
-                final id = int.parse(state.pathParameters['id']!);
-                return TransactionDetailPage(transactionId: id);
-              },
-            ),
-            GoRoute(
-              path: "/budget/:id",
-              builder: (context, state) {
-                final id = int.parse(state.pathParameters['id']!);
-                return BudgetDetailPage(budgetId: id);
-              },
+              routes: [
+                GoRoute(
+                  path: "/:id",
+                  builder: (context, state) {
+                    final id = int.parse(state.pathParameters['id']!);
+                    return TransactionDetailPage(transactionId: id);
+                  },
+                ),
+                GoRoute(
+                  path: '/add',
+                  builder: (context, state) => const AddTransactionPage(),
+                ),
+              ],
             ),
           ],
         ),

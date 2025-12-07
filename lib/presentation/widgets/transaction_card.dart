@@ -34,7 +34,7 @@ class TransactionCard extends StatelessWidget {
 
     return InkWell(
       onTap: () {
-        context.push('/transaction/$id');
+        context.push('/transactions/$id');
       },
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),

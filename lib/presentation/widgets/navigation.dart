@@ -32,8 +32,11 @@ class CustomNavigationBar extends StatelessWidget {
       backgroundColor: Color(0xFF80cbc0),
       currentIndex: noActiveItem ? 0 : currentIndex,
       onTap: (index) => _onItemTapped(context, index),
-      selectedItemColor: noActiveItem ? Colors.grey : Colors.black,
-      unselectedItemColor: Colors.grey,
+      selectedItemColor: Colors.white,
+      unselectedItemColor: Colors.black54,
+      selectedFontSize: 12,
+      unselectedFontSize: 11,
+      selectedLabelStyle: TextStyle(fontWeight: FontWeight.bold),
       items: [
         BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
         BottomNavigationBarItem(

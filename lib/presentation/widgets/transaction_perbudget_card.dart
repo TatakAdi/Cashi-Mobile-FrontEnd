@@ -20,7 +20,7 @@ class TransactionPerbudgetCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        context.push('/transaction/$id');
+        context.push('/transactions/$id');
       },
       child: Card(
         elevation: 1,
