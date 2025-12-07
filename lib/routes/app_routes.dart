@@ -13,6 +13,7 @@ import '../presentation/pages/add_budget_page.dart';
 import '../presentation/pages/category_list_page.dart';
 import '../presentation/pages/category_detail_page.dart';
 import '../presentation/pages/add_category_page.dart';
+import '../presentation/pages/edit_category_page.dart';
 import '../layout.dart';
 
 class AppRoutes {
@@ -65,6 +66,13 @@ class AppRoutes {
             GoRoute(
               path: '/addCategory',
               builder: (context, state) => const AddCategoryPage(),
+            ),
+            GoRoute(
+              path: '/editCategory/:id',
+              builder: (context, state) {
+                final id = int.parse(state.pathParameters['id']!);
+                return EditCategoryPage(categoryId: id);
+              },
             ),
             GoRoute(
               path: '/transactions',

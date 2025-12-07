@@ -462,23 +462,16 @@ class _CategoryListView extends StatelessWidget {
                     icon: Icon(Icons.edit_outlined),
                     color: Color(0xFF80CBC4),
                     iconSize: 22,
-                    onPressed: () {
-                      // TODO: Navigate to edit category
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Row(
-                            children: [
-                              Icon(Icons.info_outline, color: Colors.white),
-                              SizedBox(width: 12),
-                              Text('Edit kategori coming soon!'),
-                            ],
-                          ),
-                          behavior: SnackBarBehavior.floating,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
+                    onPressed: () async {
+                      // Navigate to edit category page
+                      final result = await context.push(
+                        '/editCategory/${category.id}',
                       );
+
+                      // Refresh list if edit was successful
+                      if (result == true) {
+                        vm.refreshCategories();
+                      }
                     },
                   ),
                   IconButton(

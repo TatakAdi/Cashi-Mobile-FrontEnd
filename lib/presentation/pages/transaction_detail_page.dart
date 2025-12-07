@@ -516,6 +516,18 @@ class _TransactionDetailView extends StatelessWidget {
   }
 }
 
+@visibleForTesting
+class TransactionDetailViewTestWrapper extends StatelessWidget {
+  final int id;
+
+  const TransactionDetailViewTestWrapper({super.key, required this.id});
+
+  @override
+  Widget build(BuildContext context) {
+    return _TransactionDetailView(transactionId: id);
+  }
+}
+
 void _showDeleteConfirmationDialog(
   BuildContext context,
   TransactionDetailViewmodel vm,
