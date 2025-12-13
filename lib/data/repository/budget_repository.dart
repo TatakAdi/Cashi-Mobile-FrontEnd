@@ -52,6 +52,31 @@ class BudgetRepository {
     return result['message'] ?? "Budget berhasil dibuat";
   }
 
+  Future<String> editBudget(
+    int id,
+    String budgetName,
+    int amount,
+    String category,
+    String month,
+    int year,
+  ) async {
+    try {
+      final result = await api.editBudget(
+        id,
+        budgetName,
+        amount,
+        category,
+        month,
+        year,
+      );
+      return result['message'] ?? "Budget berhasil diupdate";
+    } on UnauthorizedException {
+      rethrow;
+    } catch (e) {
+      throw Exception("Gagal update budget: $e");
+    }
+  }
+
   Future<String> deleteBudget(int id) async {
     try {
       final result = await api.deleteBudget(id);

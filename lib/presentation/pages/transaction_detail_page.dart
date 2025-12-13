@@ -401,13 +401,8 @@ class _TransactionDetailView extends StatelessWidget {
                       Expanded(
                         child: OutlinedButton.icon(
                           onPressed: () {
-                            // TODO: Navigate to edit transaction
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text('Fitur edit coming soon!'),
-                                backgroundColor: Colors.orange,
-                              ),
-                            );
+                            // Navigate to edit transaction using relative path
+                            context.push('/transactions/$transactionId/edit');
                           },
                           style: OutlinedButton.styleFrom(
                             foregroundColor: Color(0xFF80CBC4),

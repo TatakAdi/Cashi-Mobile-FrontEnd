@@ -59,6 +59,35 @@ class TransactionRepository {
     return result['message'] ?? "Transaksi berhasil dibuat";
   }
 
+  Future<String> editTransaction(
+    int id,
+    String transactionName,
+    DateTime transactionDate,
+    int amount,
+    String category,
+    String type,
+    String? budget,
+    String? note,
+  ) async {
+    try {
+      final result = await api.editTransaction(
+        id,
+        transactionName,
+        transactionDate,
+        amount,
+        category,
+        type,
+        budget,
+        note,
+      );
+      return result['message'] ?? "Transaksi berhasil diupdate";
+    } on UnauthorizedException {
+      rethrow;
+    } catch (e) {
+      throw Exception("Gagal mengupdate transaksi: $e");
+    }
+  }
+
   Future<String> deleteTransaction(int id) async {
     try {
       final result = await api.deleteTransaction(id);

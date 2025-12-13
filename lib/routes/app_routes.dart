@@ -8,8 +8,10 @@ import '../presentation/pages/budget_page.dart';
 import '../presentation/pages/profile_page.dart';
 import '../presentation/pages/transaction_page.dart';
 import '../presentation/pages/transaction_detail_page.dart';
+import '../presentation/pages/edit_transaction_page.dart';
 import '../presentation/pages/budget_detail_page.dart';
 import '../presentation/pages/add_budget_page.dart';
+import '../presentation/pages/edit_budget_page.dart';
 import '../presentation/pages/category_list_page.dart';
 import '../presentation/pages/category_detail_page.dart';
 import '../presentation/pages/add_category_page.dart';
@@ -54,6 +56,13 @@ class AppRoutes {
                     return BudgetDetailPage(budgetId: id);
                   },
                 ),
+                GoRoute(
+                  path: "/:id/edit",
+                  builder: (context, state) {
+                    final id = int.parse(state.pathParameters['id']!);
+                    return EditBudgetPage(budgetId: id);
+                  },
+                ),
               ],
             ),
             GoRoute(
@@ -86,15 +95,24 @@ class AppRoutes {
               builder: (context, state) => const TransactionPage(),
               routes: [
                 GoRoute(
-                  path: "/:id",
+                  path: 'add',
+                  builder: (context, state) => const AddTransactionPage(),
+                ),
+                GoRoute(
+                  path: ':id',
                   builder: (context, state) {
                     final id = int.parse(state.pathParameters['id']!);
                     return TransactionDetailPage(transactionId: id);
                   },
-                ),
-                GoRoute(
-                  path: '/add',
-                  builder: (context, state) => const AddTransactionPage(),
+                  routes: [
+                    GoRoute(
+                      path: 'edit',
+                      builder: (context, state) {
+                        final id = int.parse(state.pathParameters['id']!);
+                        return EditTransactionPage(transactionId: id);
+                      },
+                    ),
+                  ],
                 ),
               ],
             ),

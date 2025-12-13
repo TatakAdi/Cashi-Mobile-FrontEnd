@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../data/api/budget.dart';
 import '../../data/repository/budget_repository.dart';
@@ -264,12 +265,13 @@ class _BudgetDetailView extends StatelessWidget {
                       onPressed: () {
                         // TODO: Navigate to edit budget page
                         // context.go('/editBudget/${budget.id}');
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text("Fitur edit budget belum tersedia"),
-                            backgroundColor: Colors.orange,
-                          ),
-                        );
+                        // ScaffoldMessenger.of(context).showSnackBar(
+                        //   SnackBar(
+                        //     content: Text("Fitur edit budget belum tersedia"),
+                        //     backgroundColor: Colors.orange,
+                        //   ),
+                        // );
+                        context.push('/budgets/$budgetId/edit');
                       },
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Color(0xFF80CBC4),

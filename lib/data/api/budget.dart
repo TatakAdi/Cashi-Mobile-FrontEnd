@@ -52,6 +52,32 @@ class BudgetApi {
     }
   }
 
+  Future<Map<String, dynamic>> editBudget(
+    int id,
+    String budgetName,
+    int amount,
+    String category,
+    String month,
+    int year,
+  ) async {
+    final response = await client.put(
+      "/budgets/budget/$id",
+      body: {
+        "budgetName": budgetName,
+        "amount": amount,
+        "category": category,
+        "Month": month,
+        "Year": year,
+      },
+    );
+
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception("Edit budget gagal: ${response.body}");
+    }
+  }
+
   Future<Map<String, dynamic>> deleteBudget(int id) async {
     final response = await client.delete("/budgets/budget/$id");
 

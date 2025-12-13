@@ -56,6 +56,36 @@ class TransactionApi {
     }
   }
 
+  Future<Map<String, dynamic>> editTransaction(
+    int id,
+    String transactionName,
+    DateTime transactionDate,
+    int amount,
+    String category,
+    String type,
+    String? budget,
+    String? note,
+  ) async {
+    final response = await client.put(
+      "/transactions/transaction/$id",
+      body: {
+        "transactionName": transactionName,
+        "transactionDate": transactionDate.toIso8601String(),
+        "amount": amount,
+        "type": type,
+        "category": category,
+        "budget": budget,
+        "note": note,
+      },
+    );
+
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception("Edit Transaksi gagal: ${response.body}");
+    }
+  }
+
   Future<Map<String, dynamic>> deleteTransaction(int id) async {
     final response = await client.delete("/transactions/transaction/$id");
     if (response.statusCode == 200) {
