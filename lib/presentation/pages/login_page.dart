@@ -54,83 +54,176 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+    final cardWidth = screenWidth > 600 ? 400.0 : screenWidth * 0.85;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFFBF8EF),
-      body: Center(
-        child: Container(
-          width: 275.73,
-          height: 512.26,
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: const Color(0xFF80CBC4),
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withAlpha(40),
-                blurRadius: 8,
-                offset: const Offset(0, 4),
-              ),
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              const Color(0xFFFBF8EF),
+              const Color(0xFFE8F5E9),
+              const Color(0xFFB2DFDB),
             ],
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Text("Cashi", style: TextStyle(fontSize: 32)),
-              const SizedBox(height: 20),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CustomInputField(
-                    labelText: "Email",
-                    controller: _emailController,
-                    hintText: "example@gmail.com",
+        ),
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+              child: Container(
+                width: cardWidth,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 600 ? 40 : 28,
+                  vertical: screenWidth > 600 ? 48 : 36,
+                ),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [const Color(0xFF80CBC4), const Color(0xFF4DB6AC)],
                   ),
-
-                  SizedBox(height: 16),
-                  CustomInputField(
-                    labelText: 'Password',
-                    controller: _passwordController,
-                    hintText: "Enter your password",
-                    obscureText: true,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 40),
-              _loading
-                  ? const CircularProgressIndicator()
-                  : ElevatedButton(
-                      onPressed: _login,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Color(0xFFB4EBE6),
-                        minimumSize: const Size(200, 50),
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 14,
-                        ),
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withAlpha(60),
+                      blurRadius: 20,
+                      offset: const Offset(0, 10),
+                      spreadRadius: 2,
+                    ),
+                  ],
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Logo/Icon
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withAlpha(50),
+                        shape: BoxShape.circle,
                       ),
-                      child: const Text(
-                        "Login",
-                        style: TextStyle(fontSize: 36, color: Colors.black),
+                      child: Icon(
+                        Icons.account_balance_wallet_rounded,
+                        size: 48,
+                        color: Colors.white,
                       ),
                     ),
-              SizedBox(height: 50),
-              RichText(
-                text: TextSpan(
-                  text: "Belum punya akun? ",
-                  style: TextStyle(color: Colors.black, fontSize: 12),
-                  children: [
-                    TextSpan(
-                      text: "Register",
-                      style: TextStyle(color: Colors.grey, fontSize: 12),
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = () {
-                          context.push('/register');
-                        },
+                    const SizedBox(height: 16),
+                    // Title
+                    Text(
+                      "Cashi",
+                      style: TextStyle(
+                        fontSize: 42,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                        letterSpacing: 1.5,
+                        shadows: [
+                          Shadow(
+                            color: Colors.black.withAlpha(50),
+                            offset: const Offset(0, 2),
+                            blurRadius: 4,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      "Selamat Datang Kembali",
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: Colors.white.withAlpha(220),
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                    const SizedBox(height: 32),
+                    // Form Fields
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomInputField(
+                          labelText: "Email",
+                          controller: _emailController,
+                          hintText: "example@gmail.com",
+                        ),
+                        const SizedBox(height: 20),
+                        CustomInputField(
+                          labelText: 'Password',
+                          controller: _passwordController,
+                          hintText: "Enter your password",
+                          obscureText: true,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 36),
+                    // Login Button
+                    _loading
+                        ? const CircularProgressIndicator(
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              Colors.white,
+                            ),
+                          )
+                        : SizedBox(
+                            width: double.infinity,
+                            height: 56,
+                            child: ElevatedButton(
+                              onPressed: _login,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFFB4EBE6),
+                                foregroundColor: Colors.black87,
+                                elevation: 8,
+                                shadowColor: Colors.black.withAlpha(80),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                              ),
+                              child: const Text(
+                                "Login",
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
+                                  letterSpacing: 1.2,
+                                ),
+                              ),
+                            ),
+                          ),
+                    const SizedBox(height: 24),
+                    // Register Link
+                    RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(
+                        text: "Belum punya akun? ",
+                        style: TextStyle(
+                          color: Colors.white.withAlpha(220),
+                          fontSize: 14,
+                        ),
+                        children: [
+                          TextSpan(
+                            text: "Daftar Sekarang",
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              decoration: TextDecoration.underline,
+                            ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                context.push('/register');
+                              },
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
