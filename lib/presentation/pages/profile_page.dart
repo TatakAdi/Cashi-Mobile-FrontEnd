@@ -4,8 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../data/api/auth.dart';
 import '../../data/api/category.dart';
+import '../../data/api/transaction.dart';
 import '../../data/repository/auth_repository.dart';
 import '../../data/repository/category_repository.dart';
+import '../../data/repository/transaction_repository.dart';
 import '../../core/services/network_client.dart';
 import '../../core/services/storage.service.dart';
 import '../view/profile_viewmodel.dart';
@@ -19,16 +21,23 @@ class ProfilePage extends StatelessWidget {
     final client = NetworkClient(storage);
     final authApi = AuthApi(client);
     final categoryApi = CategoryApi(client);
+    final transactionApi = TransactionApi(client);
     final authRepository = AuthRepository(api: authApi, storage: storage);
     final categoryRepository = CategoryRepository(
       api: categoryApi,
       storage: storage,
     );
+    final transactionRepository = TransactionRepository(
+      api: transactionApi,
+      storage: storage,
+    );
 
     return ChangeNotifierProvider(
-      create: (_) =>
-          ProfileViewmodel(authRepository, categoryRepository)
-            ..loadUserProfile(),
+      create: (_) => ProfileViewmodel(
+        authRepository,
+        categoryRepository,
+        transactionRepository,
+      )..loadUserProfile(),
       child: _ProfileView(),
     );
   }
@@ -165,6 +174,60 @@ class _ProfileView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Balance Card
+                    Card(
+                      elevation: 3,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Container(
+                        width: double.infinity,
+                        padding: EdgeInsets.all(24),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [Color(0xFF80CBC4), Color(0xFF4DB6AC)],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(
+                                  Icons.account_balance_wallet,
+                                  color: Colors.white70,
+                                  size: 20,
+                                ),
+                                SizedBox(width: 8),
+                                Text(
+                                  'Saldo Saat Ini',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: Colors.white70,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 12),
+                            Text(
+                              'Rp ${_formatCurrency(user?.balance ?? 0)}',
+                              style: TextStyle(
+                                fontSize: 32,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    SizedBox(height: 16),
+
                     // Statistics Card
                     Card(
                       elevation: 2,
@@ -177,9 +240,9 @@ class _ProfileView extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
                             _buildStatItem(
-                              icon: Icons.category,
-                              label: 'Total Kategori',
-                              value: '${vm.categories.length}',
+                              icon: Icons.receipt_long,
+                              label: 'Total Transaksi',
+                              value: '${vm.transactions.length}',
                               color: Color(0xFF80CBC4),
                             ),
                             Container(
@@ -190,7 +253,7 @@ class _ProfileView extends StatelessWidget {
                             _buildStatItem(
                               icon: Icons.arrow_upward,
                               label: 'Pemasukan',
-                              value: '${vm.incomeCategories.length}',
+                              value: '${vm.incomeTransactions.length}',
                               color: Colors.green,
                             ),
                             Container(
@@ -201,7 +264,7 @@ class _ProfileView extends StatelessWidget {
                             _buildStatItem(
                               icon: Icons.arrow_downward,
                               label: 'Pengeluaran',
-                              value: '${vm.expenseCategories.length}',
+                              value: '${vm.expenseTransactions.length}',
                               color: Colors.red,
                             ),
                           ],
@@ -610,6 +673,13 @@ class _ProfileView extends StatelessWidget {
       onTap: onTap,
     );
   }
+}
+
+String _formatCurrency(int amount) {
+  return amount.toString().replaceAllMapped(
+    RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
+    (Match m) => '${m[1]}.',
+  );
 }
 
 void _showLogoutDialog(BuildContext context, ProfileViewmodel vm) {
