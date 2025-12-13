@@ -139,7 +139,7 @@ class _HomeView extends StatelessWidget {
             if (vm.transactions.isNotEmpty)
               Center(
                 child: TextButton(
-                  onPressed: () => context.go('/transaction'),
+                  onPressed: () => context.go('/transactions'),
                   child: Text(
                     "Tampilkan Lebih Banyak",
                     style: TextStyle(color: Color(0xFF80CBC0)),

@@ -83,7 +83,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
                 TextButton(
                   onPressed: () {
                     context.pop();
-                    context.go("/home");
+                    context.go("/");
                   },
                   child: Text("OK"),
                 ),

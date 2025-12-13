@@ -57,4 +57,22 @@ class BudgetViewmodel extends ChangeNotifier {
   Future<void> logout() async {
     await _authRepository.logout();
   }
+
+  Future<void> refresh() async {
+    _loading = true;
+    notifyListeners();
+
+    try {
+      _budget = await _budgetRepository.getAllBudget();
+      _errorMessage = null;
+    } on UnauthorizedException {
+      _sessionExpired = true;
+      await _authRepository.logout();
+    } catch (e) {
+      _errorMessage = e.toString();
+    } finally {
+      _loading = false;
+      notifyListeners();
+    }
+  }
 }

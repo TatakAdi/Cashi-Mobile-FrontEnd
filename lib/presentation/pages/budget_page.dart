@@ -104,32 +104,38 @@ class _BudgetView extends StatelessWidget {
         icon: Icon(Icons.add, color: Colors.white),
         label: Text("Tambah Budget", style: TextStyle(color: Colors.white)),
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (vm.budget.isEmpty)
-              Center(child: Text("No budget found"))
-            else
-              ListView.builder(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemCount: vm.budget.length,
-                itemBuilder: (context, index) {
-                  final tx = vm.budget[index];
-                  return BudgetCard(
-                    id: tx.id,
-                    budgetName: tx.budgetName,
-                    amountLimit: tx.amountLimit,
-                    curentAmount: tx.currentAmount,
-                    category: tx.category,
-                    month: tx.month,
-                    year: tx.year,
-                  );
-                },
-              ),
-          ],
+      body: RefreshIndicator(
+        onRefresh: () async {
+          await vm.refresh();
+        },
+        child: SingleChildScrollView(
+          padding: EdgeInsets.all(16),
+          physics: AlwaysScrollableScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (vm.budget.isEmpty)
+                Center(child: Text("No budget found"))
+              else
+                ListView.builder(
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemCount: vm.budget.length,
+                  itemBuilder: (context, index) {
+                    final tx = vm.budget[index];
+                    return BudgetCard(
+                      id: tx.id,
+                      budgetName: tx.budgetName,
+                      amountLimit: tx.amountLimit,
+                      curentAmount: tx.currentAmount,
+                      category: tx.category,
+                      month: tx.month,
+                      year: tx.year,
+                    );
+                  },
+                ),
+            ],
+          ),
         ),
       ),
     );
